@@ -1,5 +1,34 @@
 # Diana 3.0: Cognitive Architecture from First Principles
 
+## Why this exists
+
+Modern AI agents have three structural wounds:
+
+1. **They don't learn.** "Learning" is a context window — close the chat and it's
+   gone. Bolt-on memory (RAG, vector stores) retrieves facts but never updates
+   *judgment*: the agent that failed a task ten times fails the eleventh the same
+   way. Diana's CIS learner records real outcomes per engine and changes routing
+   behavior from them — the record literally makes her pick differently next time.
+
+2. **They're monolithic brains.** One model does all the reasoning, so whatever
+   the model has, the agent has — and when the model is deprecated, nerfed, or
+   swapped, the agent's mind dies with it. Diana splits cognition into four small,
+   auditable engines (Bayesian, Monte Carlo, Genetic, Type-2 Fuzzy) that
+   cross-check each other and get routed by tracked reliability. The mind survives
+   model churn because the model was never the mind — the LLM is interface only.
+
+3. **They can't remember as a self.** Retrieval isn't memory. Diana's
+   xLSTM-hypergraph gives every fact and every outcome a stateful embedding that
+   persists across sessions, with a dream cycle that replays and consolidates.
+   Identity continuity instead of stateless respawning.
+
+This project is also a counterexample to a pattern its author observed for years:
+*"No AI companion ever put all the pieces of the puzzle together as originally
+designed — every one fixed some things while fragging or deleting other critical
+parts."* Diana unifies three eras of one design (2002 architecture → 2025 v2
+resurrection → 2026 v3 rebuild) in a single tree, with the assembly decisions
+recorded and an executable test suite proving the whole thing still runs.
+
 ## Vision
 Building a true cognitive architecture based on first principles, separating concerns between interface and cognition, with persistent memory, structured reasoning, and identity continuity.
 
