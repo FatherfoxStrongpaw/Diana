@@ -9,3 +9,4 @@ memory_system/data/sequences.jsonl
 *.pt
 *.egg-info/
 .DS_Store
+!reasoning_engine/adversarial/discriminator.pt
