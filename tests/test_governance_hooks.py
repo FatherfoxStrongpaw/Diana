@@ -87,3 +87,30 @@ def test_irreversible_block_aborts_before_execution(tmp_path, monkeypatch):
     assert result["governance"].get("abort") is True
     # Execution never happened — no orchestration metadata, no learner outcome
     assert "orchestration" not in result
+
+
+def test_irreversible_with_missing_fail_safe_gate_aborts(tmp_path, monkeypatch):
+    """Fail-open closure: an IRREVERSIBLE action with no fail_safe gate must
+    NOT proceed on a silent log entry — ungated irreversible execution is
+    not allowed. A missing gate aborts with a distinct, loud reason."""
+    orch = _orchestrator(tmp_path)
+    monkeypatch.delitem(orch._governance_hooks, "fail_safe", raising=False)
+    result = orch.process_task(
+        "wipe everything", {}, task_type="estimation",
+        params={"irreversible": True},
+    )
+    assert result["success"] is False
+    assert result["error"] == "governance_blocked"
+    assert result["governance"].get("abort") is True
+    assert result["governance"].get("abort_reason") == "fail_safe_module_unavailable"
+    # Execution never happened
+    assert "orchestration" not in result
+
+
+def test_reversible_tasks_still_fail_open_without_fail_safe(tmp_path, monkeypatch):
+    """Non-irreversible tasks are untouched by the gate requirement — the
+    doctrine stays: the meatsack gates the irreversible, nothing else."""
+    orch = _orchestrator(tmp_path)
+    monkeypatch.delitem(orch._governance_hooks, "fail_safe", raising=False)
+    result = orch.process_task("estimate pi", {}, task_type="estimation")
+    assert result.get("success") is True or "error" not in result

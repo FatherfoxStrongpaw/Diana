@@ -651,7 +651,16 @@ class CognitiveOrchestrator:
                     self._gov_event('fail_safe_gate', error=str(e))
                     gov['events'].append({'hook': 'fail_safe_gate', 'error': str(e)})
             else:
+                # ENFORCEMENT (fail-open closure): an IRREVERSIBLE action with
+                # no fail_safe gate present must not proceed on a silent log
+                # entry — the gate is the thing that gates the irreversible.
+                # A missing/failed gate therefore aborts the task with a
+                # distinct, loud reason instead of executing ungated.
                 self._gov_event('fail_safe_gate', error='fail_safe module unavailable')
+                gov['events'].append({'hook': 'fail_safe_gate',
+                                      'error': 'fail_safe module unavailable'})
+                gov['abort'] = True
+                gov['abort_reason'] = 'fail_safe_module_unavailable'
 
         return gov
 
@@ -721,12 +730,18 @@ class CognitiveOrchestrator:
 
         # Enforced fail_safe gate: BLOCK / EMERGENCY_STOP aborts BEFORE execution
         if governance_meta.get('abort'):
-            self._gov_event('fail_safe_abort', task_description=task_description)
+            self._gov_event('fail_safe_abort', task_description=task_description,
+                            reason=governance_meta.get('abort_reason', 'blocked'))
+            reason = governance_meta.get('abort_reason', 'fail_safe_blocked')
+            message = ('Action blocked: fail_safe module unavailable for an '
+                       'irreversible action (ungated execution is not allowed).'
+                       if reason == 'fail_safe_module_unavailable' else
+                       'Action blocked by fail_safe gate (irreversible action).')
             return {
                 'success': False,
                 'error': 'governance_blocked',
                 'governance': governance_meta,
-                'message': 'Action blocked by fail_safe gate (irreversible action).',
+                'message': message,
             }
 
         # Step 4: Execute via integration system
