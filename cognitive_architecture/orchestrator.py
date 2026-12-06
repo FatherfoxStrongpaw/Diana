@@ -823,12 +823,25 @@ class CognitiveOrchestrator:
                 if isinstance(interval, (list, tuple)) and len(interval) == 2:
                     width = abs(interval[1] - interval[0])
                     return max(1.0 - min(width / 10.0, 1.0), 0.1)
-            return 0.7
+            return 0.5  # statistics present but no CI: quality unknown, neutral
 
         # Engine-specific quality heuristics for dict results
+        # Generic first: any result carrying an explicit self-reported
+        # quality key is credited regardless of which engine produced it
+        # (mixed shapes were previously scored by the fixed 0.7 default).
+        if isinstance(res, dict):
+            for key in ('confidence', 'certainty', 'certainty_score'):
+                v = res.get(key)
+                if isinstance(v, (int, float)) and 0.0 <= v <= 1.0:
+                    return float(v)
+            fitness = res.get('best_fitness')
+            if isinstance(fitness, (int, float)) and fitness > 0:
+                return min(float(fitness), 1.0)
+
         if engine == 'bayesian':
             confidence = res.get('confidence', 0.5)
-            return float(confidence)
+            if isinstance(confidence, (int, float)) and 0.0 <= confidence <= 1.0:
+                return float(confidence)
 
         elif engine == 'genetic':
             fitness = res.get('best_fitness', 0)
@@ -837,7 +850,8 @@ class CognitiveOrchestrator:
 
         elif engine == 'fuzzy':
             certainty = res.get('certainty_score', res.get('certainty', 0.5))
-            return float(certainty)
+            if isinstance(certainty, (int, float)) and 0.0 <= certainty <= 1.0:
+                return float(certainty)
 
         elif engine == 'monte_carlo':
             ci = res.get('confidence_intervals', {})
@@ -848,7 +862,11 @@ class CognitiveOrchestrator:
                     width = abs(interval[1] - interval[0])
                     return max(1.0 - min(width / 10.0, 1.0), 0.1)
 
-        return 0.7  # reasonable default for successful results
+        # No quality-bearing field at all: NEUTRAL prior, not optimistic.
+        # The old fixed 0.7 inflated the reliability mean whenever a result
+        # came back in an unexpected shape — the learning signal read noise
+        # as "pretty good". 0.5 means "succeeded, quality unknown".
+        return 0.5
 
     def get_cognitive_state(self) -> Dict[str, Any]:
         """Get the current state of the cognitive system"""

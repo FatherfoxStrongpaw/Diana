@@ -85,7 +85,7 @@ exactly how the architecture separates interface from cognition.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
-python -m pytest tests/ -q                # 87 tests, ~22s
+python -m pytest tests/ -q                # 92 passed + 10 skipped, ~8s
 python memory_system/generate_corpus.py   # regenerate training corpus (excluded from repo)
 ```
 
@@ -94,7 +94,7 @@ generated artifacts — regenerate with the provided scripts, don't expect them 
 
 ## Status
 
-- Test suite: 87 passed
+- Test suite: 92 passed, 10 skipped
 - Suite history: 14/14 v3 core · 130/130 fusion · 53/53 Rust bridge
 - Phase 6 (voice corpus, v4 bits) pending — see `docs/`
 

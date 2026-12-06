@@ -181,3 +181,37 @@ def _patch_capture(monkeypatch):
 
     monkeypatch.setattr(LLMInterface, 'process', wrapped)
     yield
+
+
+# -------------------------------------------- quality signal neutrality fix
+
+def test_unknown_result_shape_gets_neutral_not_optimistic():
+    from orchestrator import CognitiveOrchestrator
+    # dict result with no quality-bearing key: 0.5, not the old 0.7
+    assert CognitiveOrchestrator._estimate_quality(
+        {'success': True, 'result': {'foo': 'bar'}}, 'monte_carlo') == 0.5
+
+
+def test_generic_quality_key_credited_regardless_of_engine():
+    from orchestrator import CognitiveOrchestrator
+    # mixed shape: fuzzy-shaped result coming back from monte_carlo still
+    # gets its self-reported certainty credited (old code: 0.7)
+    assert CognitiveOrchestrator._estimate_quality(
+        {'success': True, 'result': {'certainty': 0.33}}, 'monte_carlo') == 0.33
+    assert CognitiveOrchestrator._estimate_quality(
+        {'success': True, 'result': {'confidence': 0.81}}, 'unknown_engine') == 0.81
+
+
+def test_fitness_credited_and_capped():
+    from orchestrator import CognitiveOrchestrator
+    assert CognitiveOrchestrator._estimate_quality(
+        {'success': True, 'result': {'best_fitness': 0.42}}, 'anything') == 0.42
+    assert CognitiveOrchestrator._estimate_quality(
+        {'success': True, 'result': {'best_fitness': 5.0}}, 'anything') == 1.0
+
+
+def test_out_of_range_self_report_ignored():
+    from orchestrator import CognitiveOrchestrator
+    # confidence=7.0 is garbage, not quality — must NOT be credited (0.5)
+    assert CognitiveOrchestrator._estimate_quality(
+        {'success': True, 'result': {'confidence': 7.0}}, 'bayesian') == 0.5
