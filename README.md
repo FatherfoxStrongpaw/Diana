@@ -53,4 +53,4 @@ generated artifacts — regenerate with the provided scripts, don't expect them 
 
 ## License
 
-TBD — see LICENSE
+Released under the MIT License — see LICENSE
