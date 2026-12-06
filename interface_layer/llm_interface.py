@@ -13,6 +13,7 @@ input, delegates to the orchestrator, and formats the result.
 
 import sys
 import os
+import json
 from typing import Dict, Any, Optional
 
 # Add project root to path for orchestrator import
@@ -68,15 +69,23 @@ class LLMInterface:
         'simulation': {'uncertainty_level': 0.8},
     }
 
-    def __init__(self, model_name="diana-3.0", orchestrator=None):
+    def __init__(self, model_name="diana-3.0", orchestrator=None,
+                 llm_backend=None):
         """Initialize the LLM interface.
 
         Args:
             model_name: Identifier for this interface instance
             orchestrator: Optional pre-configured CognitiveOrchestrator.
                           If None, creates one with default settings.
+            llm_backend: Optional callable(prompt) -> dict|str returning
+                         structured intent {task_type, input_data, ...}.
+                         The LLM is used ONLY to emit this structured
+                         intent — cognition stays in the orchestrator and
+                         the quartet. When None (or on invalid output),
+                         the deterministic keyword path is used.
         """
         self.model_name = model_name
+        self.llm_backend = llm_backend
 
         # Use provided orchestrator or create one
         if orchestrator is not None:
@@ -138,6 +147,34 @@ class LLMInterface:
         harmful_keywords = ['harm', 'destroy', 'kill', 'illegal', 'dangerous']
         return not any(keyword in prompt.lower() for keyword in harmful_keywords)
 
+    # Intent keys an LLM backend may set on top of the task defaults
+    _INTENT_PARAM_KEYS = (
+        'uncertainty_level', 'requires_exploration',
+        'has_prior_knowledge', 'time_sensitivity'
+    )
+
+    def _llm_intent(self, prompt: str) -> Optional[Dict[str, Any]]:
+        """Get structured intent from the optional LLM backend.
+
+        The backend callable receives the raw prompt and must return a
+        dict (or a JSON string) with at least a valid task_type. Anything
+        invalid, missing, or throwing returns None and the caller falls
+        back to the deterministic keyword path — the interface NEVER
+        guesses cognition from a broken backend.
+        """
+        if self.llm_backend is None:
+            return None
+        try:
+            raw = self.llm_backend(prompt)
+            intent = raw if isinstance(raw, dict) else json.loads(raw)
+        except Exception:
+            return None
+        if not isinstance(intent, dict):
+            return None
+        if intent.get('task_type') not in self.TASK_KEYWORDS:
+            return None
+        return intent
+
     def process(self, prompt: str) -> str:
         """Process a natural language prompt through the full cognitive pipeline.
 
@@ -157,10 +194,22 @@ class LLMInterface:
         if self.orchestrator is None:
             return "Error: cognitive orchestrator not available."
 
-        # Classify and extract
-        task_type = self._classify_task_type(prompt)
-        input_data = self._extract_input_data(prompt, task_type)
-        params = self.TASK_DEFAULTS.get(task_type, {})
+        # Classify and extract — LLM backend (structured intent only)
+        # when available, deterministic keyword path otherwise.
+        intent = self._llm_intent(prompt)
+        if intent is not None:
+            task_type = intent['task_type']
+            params = dict(self.TASK_DEFAULTS.get(task_type, {}))
+            for k in self._INTENT_PARAM_KEYS:
+                if k in intent and intent[k] is not None:
+                    params[k] = intent[k]
+            input_data = intent.get('input_data')
+            if not input_data:
+                input_data = self._extract_input_data(prompt, task_type)
+        else:
+            task_type = self._classify_task_type(prompt)
+            input_data = self._extract_input_data(prompt, task_type)
+            params = self.TASK_DEFAULTS.get(task_type, {})
 
         # Route to orchestrator
         result = self.orchestrator.process_task(

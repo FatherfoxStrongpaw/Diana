@@ -167,6 +167,8 @@ class LearningAccumulator:
     """
 
     def __init__(self, use_neuro_symbolic: bool = True):
+        # Minimum outcomes before flat reliability is trusted over the prior
+        self.MIN_SAMPLES_FOR_RELIABILITY = 5
         self.success_history: Dict[str, List[float]] = {
             'bayesian': [],
             'genetic': [],
@@ -174,6 +176,8 @@ class LearningAccumulator:
             'monte_carlo': []
         }
         self.task_outcomes: List[Dict[str, Any]] = []
+        # Task-type conditioned reliability: {engine: {task_type: [scores]}}
+        self.success_history_by_type: Dict[str, Dict[str, List[float]]] = {}
         self._outcome_counter = 0
 
         # Neuro-symbolic learning backend
@@ -193,8 +197,14 @@ class LearningAccumulator:
         the hypergraph-xLSTM integration (for similarity-based recall).
         """
         # Flat tracking (always — fast path for reliability stats)
-        if success and quality_score > 0:
-            self.success_history[engine_used].append(quality_score)
+        # Failures count as 0.0 so the reliability mean actually sees them
+        # (previously only successes were appended, inflating reliability).
+        flat_score = quality_score if (success and quality_score > 0) else 0.0
+        self.success_history[engine_used].append(flat_score)
+        type_hist = (self.success_history_by_type
+                     .setdefault(engine_used, {})
+                     .setdefault(task_type, []))
+        type_hist.append(flat_score)
 
         outcome = {
             'timestamp': datetime.now().isoformat(),
@@ -204,13 +214,16 @@ class LearningAccumulator:
             'quality': quality_score,
             'task_description': task_description
         }
+        # Allocate the node id up front and carry it on the outcome dict so
+        # hyperedge linking never has to reverse-engineer it from list order.
+        node_id = f"outcome_{self._outcome_counter}"
+        self._outcome_counter += 1
+        outcome['outcome_id'] = node_id
         self.task_outcomes.append(outcome)
 
         # Neuro-symbolic path: store in hypergraph with xLSTM embedding
         if self.neuro_symbolic is not None:
             try:
-                node_id = f"outcome_{self._outcome_counter}"
-                self._outcome_counter += 1
 
                 content = f"{task_type}:{task_description}:{engine_used}:{'success' if success else 'fail'}:{quality_score:.2f}"
                 metadata = {
@@ -231,7 +244,9 @@ class LearningAccumulator:
                 # Find existing outcomes with same task_type
                 for prev_outcome in self.task_outcomes[-10:-1]:  # last 10, skip self
                     if prev_outcome['task_type'] == task_type:
-                        prev_id = f"outcome_{self._outcome_counter - 1 - self.task_outcomes[::-1].index(prev_outcome)}"
+                        prev_id = prev_outcome.get('outcome_id')
+                        if prev_id is None:
+                            continue  # legacy outcome recorded before id tracking
                         edge_id = f"edge_{node_id}_{prev_id}"
                         try:
                             self.neuro_symbolic.hypergraph.add_hyperedge(
@@ -247,11 +262,31 @@ class LearningAccumulator:
                 print(f"Warning: neuro-symbolic outcome storage failed: {e}")
 
     def get_engine_reliability(self, engine: str) -> float:
-        """Get historical reliability score for an engine (0-1)"""
+        """Get historical reliability score for an engine (0-1)
+
+        Recency-weighted over the last 20 outcomes. Below the minimum
+        sample size the neutral prior (0.5) is returned so a couple of
+        early outcomes cannot trigger thrashing fallbacks.
+        """
         scores = self.success_history.get(engine, [])
-        if not scores:
-            return 0.5  # neutral prior
-        return np.mean(scores[-20:])  # last 20 outcomes
+        if len(scores) < self.MIN_SAMPLES_FOR_RELIABILITY:
+            return 0.5  # neutral prior (insufficient evidence)
+        recent = scores[-20:]  # last 20 outcomes
+        weights = np.exp(np.linspace(-2.0, 0.0, len(recent)))
+        return float(np.average(recent, weights=weights))
+
+    def get_engine_reliability_for_task(self, engine: str, task_type: str) -> float:
+        """Task-type conditioned reliability (0-1).
+
+        Falls back to the engine-wide reliability until enough outcomes
+        exist for this specific (engine, task_type) pair.
+        """
+        hist = self.success_history_by_type.get(engine, {}).get(task_type, [])
+        if len(hist) < 3:
+            return self.get_engine_reliability(engine)
+        recent = hist[-20:]
+        weights = np.exp(np.linspace(-2.0, 0.0, len(recent)))
+        return float(np.average(recent, weights=weights))
 
     def find_similar_outcomes(self, task_description: str, task_type: str,
                               top_k: int = 5) -> List[Dict[str, Any]]:
@@ -350,7 +385,8 @@ class LearningAccumulator:
                         )
 
         # --- SYMBOLIC FALLBACK: flat reliability tracking ---
-        reliability = self.get_engine_reliability(selection.primary_engine)
+        reliability = self.get_engine_reliability_for_task(
+            selection.primary_engine, task_type)
 
         if reliability < 0.4 and selection.fallback_engines:
             # Primary engine has been unreliable, try fallback
