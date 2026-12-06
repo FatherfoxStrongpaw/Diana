@@ -1,0 +1,83 @@
+@startuml
+title Diana 3.0 Cognitive Architecture Overview
+
+package "User Interface" {
+    [LLM Interface Layer] as LLM
+}
+
+package "Cognitive Core" {
+    [xLSTM Memory System] as xLSTM
+    [Algorithmic Quartet] as AQ
+
+    package "Reasoning Engines" {
+        [Bayesian Reasoning] as BR
+        [Genetic Algorithm] as GA
+        [Fuzzy Logic System] as FLS
+        [Monte Carlo Simulation] as MCS
+    }
+}
+
+package "Security & Integrity" {
+    [Cryptographic Verification] as CV
+    [Module Isolation] as MI
+    [Audit Logging] as AL
+}
+
+package "Hardware" {
+    [CPU: AMD 9900X] as CPU
+    [GPU: RTX 5060 Ti x2] as GPU
+    [Memory: 64GB DDR5] as RAM
+}
+
+LLM --> xLSTM : Task Routing
+LLM --> AQ : Task Routing
+xLSTM --> BR : State Storage
+xLSTM --> GA : State Storage
+xLSTM --> FLS : State Storage
+xLSTM --> MCS : State Storage
+BR --> xLSTM : State Retrieval
+GA --> xLSTM : State Retrieval
+FLS --> xLSTM : State Retrieval
+MCS --> xLSTM : State Retrieval
+CV --> xLSTM : Integrity Check
+CV --> AQ : Integrity Check
+CV --> LLM : Integrity Check
+MI --> all : Sandbox Execution
+AL --> all : Log Events
+CPU --> all : Processing
+GPU --> AQ : Acceleration
+GPU --> xLSTM : Acceleration
+RAM --> all : Memory Access
+
+note right of LLM
+    Natural language interface
+    Task classification and routing
+    Response formatting
+end note
+
+note right of xLSTM
+    4-block architecture (sLSTM/mLSTM)
+    Residual connections
+    Persistent memory
+    State continuity
+end note
+
+note right of AQ
+    Cognitive reasoning engine
+    Specialized algorithms for different
+    types of problem solving
+end note
+
+note left of CV
+    SHA-256 hashing
+    Digital signatures
+    Certificate-based auth
+end note
+
+note left of MI
+    Sandbox execution
+    Memory boundaries
+    Capability-based access
+end note
+
+@enduml

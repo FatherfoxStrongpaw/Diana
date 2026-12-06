@@ -1,0 +1,7 @@
+Monte Carlo Simulation Results - Normal Distribution
+==================================
+Samples: 50000
+Mean: 0.001204
+Std: 0.998973
+95% Confidence Interval: (-0.007552783225104881, 0.009959980599955393)
+Execution Time: 0.0035s

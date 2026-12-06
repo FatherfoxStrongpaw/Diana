@@ -1,0 +1,53 @@
+@startuml
+title Diana 3.0 Data Flow Architecture
+
+actor User
+rectangle "Diana 3.0 System" {
+    [Input Processing] as input
+    [Task Router] as router
+    [xLSTM Memory] as memory
+    [Bayesian Reasoning] as bayesian
+    [Genetic Algorithm] as genetic
+    [Fuzzy Logic] as fuzzy
+    [Monte Carlo] as monte
+    [Response Generator] as response
+    [Security Monitor] as security
+}
+
+User --> input : Natural Language
+input --> router : Parsed Input
+router --> memory : Store Context
+router --> bayesian : Route Bayesian Tasks
+router --> genetic : Route Optimization Tasks
+router --> fuzzy : Route Uncertainty Tasks
+router --> monte : Route Simulation Tasks
+bayesian --> memory : Read/Write State
+genetic --> memory : Read/Write State
+fuzzy --> memory : Read/Write State
+monte --> memory : Read/Write State
+bayesian --> response : Results
+genetic --> response : Results
+fuzzy --> response : Results
+monte --> response : Results
+response --> User : Formatted Response
+security --> all : Monitor & Log
+memory --> security : State Hashes
+
+note right of router
+    Intelligent task classification
+    Routes to appropriate reasoning engine
+    Based on problem type and complexity
+end note
+
+note right of memory
+    Central persistent memory
+    Maintains state continuity
+    Available to all components
+end note
+
+note left of security
+    Real-time integrity monitoring
+    Tamper detection
+    Comprehensive audit logging
+end note
+@enduml

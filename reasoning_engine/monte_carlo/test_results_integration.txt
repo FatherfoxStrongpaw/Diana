@@ -1,0 +1,6 @@
+Monte Carlo Simulation Results - Numerical Integration
+==================================
+Function: x^2 from 0 to 1
+Estimated Integral: 0.331998
+95% Confidence Interval: (0.3301528875110671, 0.3338432725192979)
+Execution Time: 0.0038s

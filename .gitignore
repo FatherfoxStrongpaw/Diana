@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-test/
+.pytest_cache/
+checkpoints/
+temp_models/
+memory_system/data/sequences.jsonl
+*.pt
+*.egg-info/
+.DS_Store

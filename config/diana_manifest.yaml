@@ -1,0 +1,34 @@
+# Diana 3.0 Safe Execution Manifest
+# This file defines the whitelist of actions allowed via the FoxCore adapter.
+
+allowed_actions:
+  - name: run_diagnostics
+    description: "Runs internal cognitive diagnostics"
+    params: {}
+  - name: list_skills
+    description: "Lists available cognitive skills"
+    params:
+      command: ["register_skill"] # Note: register_skill is explicitly rejected in adapter logic
+  - name: process_integrity_status
+    description: "Checks system integrity"
+    params: {}
+  - name: store_cognitive_state
+    description: "Stores a specific cognitive state"
+    params:
+      name: "string"
+      state: "dict"
+  - name: retrieve_cognitive_state
+    description: "Retrieves a stored cognitive state"
+    params:
+      name: "string"
+  - name: query_memory_semantic
+    description: "Performs semantic memory retrieval"
+    params:
+      query: "string"
+      top_k: "int"
+  - name: execute_reasoning_task
+    description: "Executes a reasoning engine task (Bayesian, Genetic, Fuzzy, Monte Carlo)"
+    params:
+      module: "string"
+      task: "string"
+      input_data: "dict"

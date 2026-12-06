@@ -1,0 +1,38 @@
+{
+  "state_0": {
+    "timestamp": "2025-11-13T14:42:44.433194",
+    "module": "bayesian",
+    "operation": "inference",
+    "path": "/a0/diana_v3/memory/state_0.pkl"
+  },
+  "state_1": {
+    "timestamp": "2025-11-13T14:42:44.439172",
+    "module": "genetic",
+    "operation": "optimization",
+    "path": "/a0/diana_v3/memory/state_1.pkl"
+  },
+  "state_2": {
+    "timestamp": "2025-11-13T14:42:44.445005",
+    "module": "fuzzy",
+    "operation": "evaluation",
+    "path": "/a0/diana_v3/memory/state_2.pkl"
+  },
+  "state_3": {
+    "timestamp": "2025-11-13T14:42:44.471186",
+    "module": "monte_carlo",
+    "operation": "pi",
+    "path": "/a0/diana_v3/memory/state_3.pkl"
+  },
+  "state_4": {
+    "timestamp": "2025-11-13T14:33:21.383564",
+    "module": "genetic",
+    "operation": "optimization",
+    "path": "/a0/diana_v3/memory/state_4.pkl"
+  },
+  "state_5": {
+    "timestamp": "2025-11-13T14:33:21.389358",
+    "module": "fuzzy",
+    "operation": "evaluation",
+    "path": "/a0/diana_v3/memory/state_5.pkl"
+  }
+}

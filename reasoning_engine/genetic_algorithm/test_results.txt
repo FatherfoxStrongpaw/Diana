@@ -1,0 +1,12 @@
+Genetic Algorithm Module Test Results
+==================================
+Device: cpu
+Population size: 50
+Mutation rate: 0.1
+Crossover rate: 0.8
+Generations: 22
+Execution time: 0.06s
+Best fitness: -0.1117
+Best individual: [ 0.02216292 -0.0085116 ]
+Final best fitness: -0.1117
+Final best individual: [ 0.02216292 -0.0085116 ]

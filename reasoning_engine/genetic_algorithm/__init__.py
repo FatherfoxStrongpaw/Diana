@@ -1,0 +1,1 @@
+from .genetic_algorithm_module import GeneticAlgorithm

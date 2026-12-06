@@ -1,0 +1,428 @@
+{"timestamp": "2026-11-25T06:31:13.225909", "action": "store_cognitive_state", "parameters_digest": -7658172587277980284, "status": "failed", "latency_ms": 0.0, "error": "Action 'store_cognitive_state' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:31:13.241105", "action": "list_skills", "parameters_digest": 4252461795034605332, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:31:13.242512", "action": "process_integrity_status", "parameters_digest": 4252461795034605332, "status": "failed", "latency_ms": 0.0, "error": "Action 'process_integrity_status' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:31:13.243842", "action": "list_skills", "parameters_digest": 7993053029051854956, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:31:13.245156", "action": "run_diagnostics", "parameters_digest": 4252461795034605332, "status": "failed", "latency_ms": 0.0, "error": "Action 'run_diagnostics' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:32:33.122689", "action": "store_cognitive_state", "parameters_digest": 5410039177263477232, "status": "failed", "latency_ms": 0.0, "error": "Action 'store_cognitive_state' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:32:33.124401", "action": "list_skills", "parameters_digest": -4676585949316106445, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:32:33.125139", "action": "process_integrity_status", "parameters_digest": -4676585949316106445, "status": "failed", "latency_ms": 0.0, "error": "Action 'process_integrity_status' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:32:33.125835", "action": "list_skills", "parameters_digest": 8743954003610270648, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T06:32:33.126550", "action": "run_diagnostics", "parameters_digest": -4676585949316106445, "status": "failed", "latency_ms": 0.0, "error": "Action 'run_diagnostics' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:12:36.103633", "action": "store_cognitive_state", "parameters_digest": -5472746921776105154, "status": "failed", "latency_ms": 0.0, "error": "Action 'store_cognitive_state' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:12:36.105165", "action": "list_skills", "parameters_digest": 2879814273963792227, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:12:36.105962", "action": "process_integrity_status", "parameters_digest": 2879814273963792227, "status": "failed", "latency_ms": 0.0, "error": "Action 'process_integrity_status' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:12:36.106676", "action": "list_skills", "parameters_digest": 2944631520333558067, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:12:36.107342", "action": "run_diagnostics", "parameters_digest": 2879814273963792227, "status": "failed", "latency_ms": 0.0, "error": "Action 'run_diagnostics' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:21:33.562770", "action": "store_cognitive_state", "parameters_digest": -427260282537451608, "status": "failed", "latency_ms": 0.0, "error": "Action 'store_cognitive_state' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:21:33.564342", "action": "list_skills", "parameters_digest": -1293558665417369332, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:21:33.565157", "action": "process_integrity_status", "parameters_digest": -1293558665417369332, "status": "failed", "latency_ms": 0.0, "error": "Action 'process_integrity_status' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:21:33.565843", "action": "list_skills", "parameters_digest": -656539471144136804, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:21:33.566568", "action": "run_diagnostics", "parameters_digest": -1293558665417369332, "status": "failed", "latency_ms": 0.0, "error": "Action 'run_diagnostics' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:32:31.732882", "action": "store_cognitive_state", "parameters_digest": 2588097819336460507, "status": "failed", "latency_ms": 0.0, "error": "Action 'store_cognitive_state' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:32:31.734434", "action": "list_skills", "parameters_digest": -161429048476646524, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:32:31.735241", "action": "process_integrity_status", "parameters_digest": -161429048476646524, "status": "failed", "latency_ms": 0.0, "error": "Action 'process_integrity_status' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:32:31.735919", "action": "list_skills", "parameters_digest": 5046234082081656982, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:32:31.736639", "action": "run_diagnostics", "parameters_digest": -161429048476646524, "status": "failed", "latency_ms": 0.0, "error": "Action 'run_diagnostics' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:32:57.551589", "action": "list_skills", "parameters_digest": 5708765338098155994, "status": "failed", "latency_ms": 0.0, "error": "Action 'list_skills' is not in the safe execution manifest."}
+{"timestamp": "2026-11-25T07:33:07.726055", "action": "store_cognitive_state", "parameters_digest": -8841399298404806560, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:33:07.729007", "action": "list_skills", "parameters_digest": -6853612940757128226, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:33:07.730363", "action": "process_integrity_status", "parameters_digest": -6853612940757128226, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:33:07.731658", "action": "list_skills", "parameters_digest": -8102930656030589087, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:33:07.733000", "action": "run_diagnostics", "parameters_digest": -6853612940757128226, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:33:20.479964", "action": "store_cognitive_state", "parameters_digest": 1994302867652986486, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-25T07:33:34.703979", "action": "store_cognitive_state", "parameters_digest": -8026840522984175532, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:33:34.704112", "action": "retrieve_cognitive_state", "parameters_digest": -3251393970500966438, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:33:34.706783", "action": "list_skills", "parameters_digest": -1564821056410817631, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:33:34.708163", "action": "process_integrity_status", "parameters_digest": -1564821056410817631, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:33:34.709462", "action": "list_skills", "parameters_digest": -5877614658779368628, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:33:34.710817", "action": "run_diagnostics", "parameters_digest": -1564821056410817631, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:34:46.593238", "action": "store_cognitive_state", "parameters_digest": -30072965786095310, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:34:46.593370", "action": "retrieve_cognitive_state", "parameters_digest": 5480580072091839185, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-25T07:34:46.596029", "action": "list_skills", "parameters_digest": -5272220511568857165, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:34:46.597398", "action": "process_integrity_status", "parameters_digest": -5272220511568857165, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:34:46.598679", "action": "list_skills", "parameters_digest": 5978924871229687033, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:34:46.600035", "action": "run_diagnostics", "parameters_digest": -5272220511568857165, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:24.446130", "action": "store_cognitive_state", "parameters_digest": 5836233777217445839, "status": "success", "latency_ms": 0.18, "error": null}
+{"timestamp": "2026-11-25T07:35:24.446320", "action": "retrieve_cognitive_state", "parameters_digest": -7004515405731063217, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:24.449706", "action": "list_skills", "parameters_digest": -6326457808492579591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:24.451335", "action": "process_integrity_status", "parameters_digest": -6326457808492579591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:24.452667", "action": "list_skills", "parameters_digest": 8959163077201862167, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:35:24.454034", "action": "run_diagnostics", "parameters_digest": -6326457808492579591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:43.771918", "action": "store_cognitive_state", "parameters_digest": 843680101226640613, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:35:43.772050", "action": "retrieve_cognitive_state", "parameters_digest": 6177191663596477416, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-25T07:35:43.774715", "action": "list_skills", "parameters_digest": 103491764973720916, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:43.776133", "action": "process_integrity_status", "parameters_digest": 103491764973720916, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:35:43.777456", "action": "list_skills", "parameters_digest": 2608570620833553196, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:35:43.778831", "action": "run_diagnostics", "parameters_digest": 103491764973720916, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:30.700712", "action": "store_cognitive_state", "parameters_digest": -106949308783373147, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:42:30.700844", "action": "retrieve_cognitive_state", "parameters_digest": -2332357709678204210, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-25T07:42:30.703510", "action": "list_skills", "parameters_digest": 3264350333677251134, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:30.704877", "action": "process_integrity_status", "parameters_digest": 3264350333677251134, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:30.706172", "action": "list_skills", "parameters_digest": 475221061055048629, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:42:30.708005", "action": "run_diagnostics", "parameters_digest": 3264350333677251134, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:59.622013", "action": "store_cognitive_state", "parameters_digest": 4268056306924748773, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:42:59.622151", "action": "retrieve_cognitive_state", "parameters_digest": -4359460405008079640, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:59.624799", "action": "list_skills", "parameters_digest": -4023936975723744885, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:59.626180", "action": "process_integrity_status", "parameters_digest": -4023936975723744885, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:42:59.627472", "action": "list_skills", "parameters_digest": 4650535943568663097, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:42:59.628834", "action": "run_diagnostics", "parameters_digest": -4023936975723744885, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:35.499054", "action": "store_cognitive_state", "parameters_digest": 3403281767889190617, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T07:44:35.500259", "action": "retrieve_cognitive_state", "parameters_digest": -1824425317060555680, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:35.503174", "action": "list_skills", "parameters_digest": -7761861418305718225, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:35.504568", "action": "process_integrity_status", "parameters_digest": -7761861418305718225, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:35.505885", "action": "list_skills", "parameters_digest": -2775673122538906357, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:44:35.507267", "action": "run_diagnostics", "parameters_digest": -7761861418305718225, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:52.039392", "action": "store_cognitive_state", "parameters_digest": -8243037495332887235, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-25T07:44:52.039516", "action": "retrieve_cognitive_state", "parameters_digest": -9141996954398979629, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-25T07:44:52.042181", "action": "list_skills", "parameters_digest": 8051263233740296402, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:52.043552", "action": "process_integrity_status", "parameters_digest": 8051263233740296402, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T07:44:52.044845", "action": "list_skills", "parameters_digest": -3492548567441661369, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T07:44:52.046202", "action": "run_diagnostics", "parameters_digest": 8051263233740296402, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T08:37:57.341133", "action": "store_cognitive_state", "parameters_digest": -71643675952886231, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-25T08:37:57.341267", "action": "retrieve_cognitive_state", "parameters_digest": 4440496095041813721, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T08:37:57.343944", "action": "list_skills", "parameters_digest": 7652162846579729693, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T08:37:57.345338", "action": "process_integrity_status", "parameters_digest": 7652162846579729693, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T08:37:57.346640", "action": "list_skills", "parameters_digest": -430066306038988978, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T08:37:57.347998", "action": "run_diagnostics", "parameters_digest": 7652162846579729693, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:28:09.174873", "action": "store_cognitive_state", "parameters_digest": -6954354601363339460, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T09:28:09.175007", "action": "retrieve_cognitive_state", "parameters_digest": -7792691938291433998, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:28:09.177697", "action": "list_skills", "parameters_digest": -7878510868520935228, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:28:09.179076", "action": "process_integrity_status", "parameters_digest": -7878510868520935228, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:28:09.180413", "action": "list_skills", "parameters_digest": -726249848435648873, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T09:28:09.181775", "action": "run_diagnostics", "parameters_digest": -7878510868520935228, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:29:04.140292", "action": "store_cognitive_state", "parameters_digest": -1612754293627043817, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T09:29:04.140421", "action": "retrieve_cognitive_state", "parameters_digest": -4770814188074821591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:29:04.143112", "action": "list_skills", "parameters_digest": -4107308657511082846, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:29:04.144495", "action": "process_integrity_status", "parameters_digest": -4107308657511082846, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T09:29:04.145793", "action": "list_skills", "parameters_digest": 8326527681609696912, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T09:29:04.147162", "action": "run_diagnostics", "parameters_digest": -4107308657511082846, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:14:28.639552", "action": "store_cognitive_state", "parameters_digest": 6819723345174559623, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T12:14:28.639690", "action": "retrieve_cognitive_state", "parameters_digest": 9064920696845951611, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:14:28.642407", "action": "list_skills", "parameters_digest": -2583311565775165502, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:14:28.643787", "action": "process_integrity_status", "parameters_digest": -2583311565775165502, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:14:28.645102", "action": "list_skills", "parameters_digest": 6109918285575124129, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T12:14:28.646828", "action": "run_diagnostics", "parameters_digest": -2583311565775165502, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:16:35.448272", "action": "store_cognitive_state", "parameters_digest": -184071821891130005, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T12:16:35.448404", "action": "retrieve_cognitive_state", "parameters_digest": 1286642587792187414, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:16:35.451146", "action": "list_skills", "parameters_digest": 1833413181104801156, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:16:35.452556", "action": "process_integrity_status", "parameters_digest": 1833413181104801156, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:16:35.453877", "action": "list_skills", "parameters_digest": -5329499636347860675, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T12:16:35.455258", "action": "run_diagnostics", "parameters_digest": 1833413181104801156, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:20:19.340618", "action": "store_cognitive_state", "parameters_digest": -2636731646866621268, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-25T12:20:19.340830", "action": "retrieve_cognitive_state", "parameters_digest": 7316793951637446628, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:20:19.343818", "action": "list_skills", "parameters_digest": 5848067150980709989, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:20:19.345210", "action": "process_integrity_status", "parameters_digest": 5848067150980709989, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:20:19.346516", "action": "list_skills", "parameters_digest": 6620337087185702741, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T12:20:19.347880", "action": "run_diagnostics", "parameters_digest": 5848067150980709989, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:22:50.282070", "action": "store_cognitive_state", "parameters_digest": 2299740003901783232, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-25T12:22:50.331868", "action": "retrieve_cognitive_state", "parameters_digest": -3861904317242233963, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T12:22:50.334895", "action": "list_skills", "parameters_digest": -3137045016634877001, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:22:50.336283", "action": "process_integrity_status", "parameters_digest": -3137045016634877001, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T12:22:50.337579", "action": "list_skills", "parameters_digest": -3651881461569758363, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T12:22:50.338940", "action": "run_diagnostics", "parameters_digest": -3137045016634877001, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T14:01:53.638354", "action": "store_cognitive_state", "parameters_digest": -3312891790904969943, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-25T14:01:53.638588", "action": "retrieve_cognitive_state", "parameters_digest": 7649880931035218281, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T14:01:53.640599", "action": "list_skills", "parameters_digest": -2180427255393641677, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T14:01:53.641638", "action": "process_integrity_status", "parameters_digest": -2180427255393641677, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T14:01:53.642609", "action": "list_skills", "parameters_digest": -809988352548315822, "status": "failed", "latency_ms": 0.01, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T14:01:53.643641", "action": "run_diagnostics", "parameters_digest": -2180427255393641677, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T14:02:00.078600", "action": "store_cognitive_state", "parameters_digest": -2021990329224658709, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-25T14:02:00.078733", "action": "retrieve_cognitive_state", "parameters_digest": -4988611670065098833, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T14:02:00.080750", "action": "list_skills", "parameters_digest": 8802625053792234017, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T14:02:00.081787", "action": "process_integrity_status", "parameters_digest": 8802625053792234017, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-25T14:02:00.082750", "action": "list_skills", "parameters_digest": 7910504079827634777, "status": "failed", "latency_ms": 0.01, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T14:02:00.083769", "action": "run_diagnostics", "parameters_digest": 8802625053792234017, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T17:13:03.684082", "action": "store_cognitive_state", "parameters_digest": -6744837525176512083, "status": "success", "latency_ms": 0.14, "error": null}
+{"timestamp": "2026-11-25T17:13:03.684228", "action": "retrieve_cognitive_state", "parameters_digest": 7862036829777517207, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T17:13:03.686227", "action": "list_skills", "parameters_digest": 869539900890674888, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T17:13:03.687601", "action": "process_integrity_status", "parameters_digest": 869539900890674888, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-25T17:13:03.688571", "action": "list_skills", "parameters_digest": -2885173736760615330, "status": "failed", "latency_ms": 0.01, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-25T17:13:03.689563", "action": "run_diagnostics", "parameters_digest": 869539900890674888, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-28T14:52:52.007576", "action": "store_cognitive_state", "parameters_digest": 2198885352702083370, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T14:52:52.007702", "action": "retrieve_cognitive_state", "parameters_digest": -7787204971896076671, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T14:52:52.010578", "action": "list_skills", "parameters_digest": 4203693929883857301, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:52:52.011987", "action": "process_integrity_status", "parameters_digest": 4203693929883857301, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:52:52.013295", "action": "list_skills", "parameters_digest": -2365900051380544652, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T14:52:52.014649", "action": "run_diagnostics", "parameters_digest": 4203693929883857301, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:53:28.145035", "action": "store_cognitive_state", "parameters_digest": -1103878228337059979, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T14:53:28.145159", "action": "retrieve_cognitive_state", "parameters_digest": -5183569501220647733, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:53:28.147802", "action": "list_skills", "parameters_digest": -7015789404512000652, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:53:28.149164", "action": "process_integrity_status", "parameters_digest": -7015789404512000652, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:53:28.150462", "action": "list_skills", "parameters_digest": 1715546891228527406, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T14:53:28.152183", "action": "run_diagnostics", "parameters_digest": -7015789404512000652, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:58:33.054148", "action": "store_cognitive_state", "parameters_digest": -2901737147486940107, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T14:58:33.054269", "action": "retrieve_cognitive_state", "parameters_digest": -9137087337244208284, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:58:33.104901", "action": "list_skills", "parameters_digest": 1213547562627577634, "status": "success", "latency_ms": 0.03, "error": null}
+{"timestamp": "2026-11-28T14:58:33.106284", "action": "process_integrity_status", "parameters_digest": 1213547562627577634, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T14:58:33.108109", "action": "list_skills", "parameters_digest": 8626691577630164744, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T14:58:33.109460", "action": "run_diagnostics", "parameters_digest": 1213547562627577634, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:13:32.297246", "action": "store_cognitive_state", "parameters_digest": 2695508702164582100, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T15:13:32.297378", "action": "retrieve_cognitive_state", "parameters_digest": -7744473209323869868, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T15:13:32.301116", "action": "list_skills", "parameters_digest": -8116469763326157537, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:13:32.302495", "action": "process_integrity_status", "parameters_digest": -8116469763326157537, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:13:32.304246", "action": "list_skills", "parameters_digest": 4520816915159283035, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:13:32.305619", "action": "run_diagnostics", "parameters_digest": -8116469763326157537, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:15:46.748770", "action": "store_cognitive_state", "parameters_digest": 5245361976326228868, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-28T15:15:46.748939", "action": "retrieve_cognitive_state", "parameters_digest": -4377172220109946231, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:15:46.751617", "action": "list_skills", "parameters_digest": 4490823605117942804, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:15:46.753006", "action": "process_integrity_status", "parameters_digest": 4490823605117942804, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:15:46.754743", "action": "list_skills", "parameters_digest": -3308584812872657864, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:15:46.756120", "action": "run_diagnostics", "parameters_digest": 4490823605117942804, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:16:21.668073", "action": "store_cognitive_state", "parameters_digest": 4448726405532995268, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-28T15:16:21.668204", "action": "retrieve_cognitive_state", "parameters_digest": -2728214749136873196, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T15:16:21.670893", "action": "list_skills", "parameters_digest": -1219342653143037472, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:16:21.672280", "action": "process_integrity_status", "parameters_digest": -1219342653143037472, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:16:21.674020", "action": "list_skills", "parameters_digest": -665558426182099532, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:16:21.675391", "action": "run_diagnostics", "parameters_digest": -1219342653143037472, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:20:26.180720", "action": "store_cognitive_state", "parameters_digest": 7136066516483764793, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T15:20:26.180857", "action": "retrieve_cognitive_state", "parameters_digest": 6462035816326398325, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:20:26.184041", "action": "list_skills", "parameters_digest": 1026997413044471869, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:20:26.185450", "action": "process_integrity_status", "parameters_digest": 1026997413044471869, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:20:26.186775", "action": "list_skills", "parameters_digest": 3109230020442486670, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:20:26.188160", "action": "run_diagnostics", "parameters_digest": 1026997413044471869, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:22:36.005232", "action": "store_cognitive_state", "parameters_digest": 2590937298997661844, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T15:22:36.005363", "action": "retrieve_cognitive_state", "parameters_digest": 2454048815338024174, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:22:36.008583", "action": "list_skills", "parameters_digest": -5044242194773703036, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:22:36.010000", "action": "process_integrity_status", "parameters_digest": -5044242194773703036, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:22:36.011322", "action": "list_skills", "parameters_digest": -7552891163002640696, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:22:36.012711", "action": "run_diagnostics", "parameters_digest": -5044242194773703036, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:23:33.964394", "action": "store_cognitive_state", "parameters_digest": -4245351884200731280, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T15:23:33.964520", "action": "retrieve_cognitive_state", "parameters_digest": -7098639178399415106, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:23:33.967820", "action": "list_skills", "parameters_digest": -8918723518646150864, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:23:33.969217", "action": "process_integrity_status", "parameters_digest": -8918723518646150864, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:23:33.970524", "action": "list_skills", "parameters_digest": -6583533344308705003, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:23:33.971895", "action": "run_diagnostics", "parameters_digest": -8918723518646150864, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:29:34.116265", "action": "store_cognitive_state", "parameters_digest": -2074402966210292261, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T15:29:34.116386", "action": "retrieve_cognitive_state", "parameters_digest": 306750706164145216, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:29:34.119619", "action": "list_skills", "parameters_digest": 1855449659682195741, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:29:34.121007", "action": "process_integrity_status", "parameters_digest": 1855449659682195741, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:29:34.122321", "action": "list_skills", "parameters_digest": -6477082509632746147, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:29:34.123692", "action": "run_diagnostics", "parameters_digest": 1855449659682195741, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:30:39.045457", "action": "store_cognitive_state", "parameters_digest": -3852287774194250855, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T15:30:39.045580", "action": "retrieve_cognitive_state", "parameters_digest": 7776179488091579819, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T15:30:39.048263", "action": "list_skills", "parameters_digest": -8438721315039076552, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:30:39.049635", "action": "process_integrity_status", "parameters_digest": -8438721315039076552, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T15:30:39.051010", "action": "list_skills", "parameters_digest": -2267343282401200432, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T15:30:39.052436", "action": "run_diagnostics", "parameters_digest": -8438721315039076552, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T16:45:27.092835", "action": "store_cognitive_state", "parameters_digest": 3536790528983920962, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-28T16:45:27.092971", "action": "retrieve_cognitive_state", "parameters_digest": 4809815892885740498, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T16:45:27.096137", "action": "list_skills", "parameters_digest": 4835244081872134516, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T16:45:27.097767", "action": "process_integrity_status", "parameters_digest": 4835244081872134516, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T16:45:27.099317", "action": "list_skills", "parameters_digest": 8622786393251030423, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T16:45:27.100889", "action": "run_diagnostics", "parameters_digest": 4835244081872134516, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T17:04:41.661638", "action": "store_cognitive_state", "parameters_digest": 6468807550503405724, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T17:04:41.661766", "action": "retrieve_cognitive_state", "parameters_digest": 2662225700312514334, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T17:04:41.664834", "action": "list_skills", "parameters_digest": 4915790490018005979, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T17:04:41.666402", "action": "process_integrity_status", "parameters_digest": 4915790490018005979, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T17:04:41.667899", "action": "list_skills", "parameters_digest": 7494492024701555919, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T17:04:41.669470", "action": "run_diagnostics", "parameters_digest": 4915790490018005979, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:48:15.168424", "action": "store_cognitive_state", "parameters_digest": 5865546112124108687, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T18:48:15.168548", "action": "retrieve_cognitive_state", "parameters_digest": 7751774908129102065, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T18:48:15.171606", "action": "list_skills", "parameters_digest": 326467229230660943, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:48:15.173195", "action": "process_integrity_status", "parameters_digest": 326467229230660943, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:48:15.174693", "action": "list_skills", "parameters_digest": -8463124512977388599, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T18:48:15.176249", "action": "run_diagnostics", "parameters_digest": 326467229230660943, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:49:43.982747", "action": "store_cognitive_state", "parameters_digest": 771127913095507579, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T18:49:43.982872", "action": "retrieve_cognitive_state", "parameters_digest": 7479311436768887941, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:49:43.985926", "action": "list_skills", "parameters_digest": -3363790835351231128, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:49:43.987489", "action": "process_integrity_status", "parameters_digest": -3363790835351231128, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T18:49:43.988984", "action": "list_skills", "parameters_digest": 8108208442997536801, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T18:49:43.990520", "action": "run_diagnostics", "parameters_digest": -3363790835351231128, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:17:45.193051", "action": "store_cognitive_state", "parameters_digest": -6995609674912660821, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T19:17:45.193170", "action": "retrieve_cognitive_state", "parameters_digest": 1307414245427664836, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T19:17:45.196232", "action": "list_skills", "parameters_digest": -2511874853904556266, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:17:45.197810", "action": "process_integrity_status", "parameters_digest": -2511874853904556266, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:17:45.199309", "action": "list_skills", "parameters_digest": -8864370083551487229, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:17:45.200859", "action": "run_diagnostics", "parameters_digest": -2511874853904556266, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:24:11.970315", "action": "store_cognitive_state", "parameters_digest": -5636943706905179096, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T19:24:11.970435", "action": "retrieve_cognitive_state", "parameters_digest": 2508617568720518352, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:24:11.973528", "action": "list_skills", "parameters_digest": 7041772641015742743, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:24:11.975100", "action": "process_integrity_status", "parameters_digest": 7041772641015742743, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:24:11.976606", "action": "list_skills", "parameters_digest": -8409914333566484331, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:24:11.978171", "action": "run_diagnostics", "parameters_digest": 7041772641015742743, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:42.198505", "action": "store_cognitive_state", "parameters_digest": -1071378102248745677, "status": "success", "latency_ms": 0.09, "error": null}
+{"timestamp": "2026-11-28T19:26:42.198606", "action": "retrieve_cognitive_state", "parameters_digest": 6387479140025271846, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T19:26:42.201432", "action": "list_skills", "parameters_digest": 7432892504004806691, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:42.202890", "action": "process_integrity_status", "parameters_digest": 7432892504004806691, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:42.204585", "action": "list_skills", "parameters_digest": 6597887863018372180, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:26:42.206041", "action": "run_diagnostics", "parameters_digest": 7432892504004806691, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:47.230974", "action": "store_cognitive_state", "parameters_digest": -5199279490110876638, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T19:26:47.231095", "action": "retrieve_cognitive_state", "parameters_digest": -7633020928257419492, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:47.234237", "action": "list_skills", "parameters_digest": 8677165782811280381, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:47.235840", "action": "process_integrity_status", "parameters_digest": 8677165782811280381, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:26:47.237354", "action": "list_skills", "parameters_digest": -3039935785248597284, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:26:47.238930", "action": "run_diagnostics", "parameters_digest": 8677165782811280381, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:18.977315", "action": "store_cognitive_state", "parameters_digest": 318391969122154935, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T19:27:18.977433", "action": "retrieve_cognitive_state", "parameters_digest": 4010526665034367363, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T19:27:18.980504", "action": "list_skills", "parameters_digest": 6103048904438233404, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:18.982088", "action": "process_integrity_status", "parameters_digest": 6103048904438233404, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:18.983587", "action": "list_skills", "parameters_digest": 1101433637440786446, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:27:18.985147", "action": "run_diagnostics", "parameters_digest": 6103048904438233404, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:49.880453", "action": "store_cognitive_state", "parameters_digest": 6794046878072243402, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-28T19:27:49.880595", "action": "retrieve_cognitive_state", "parameters_digest": -6763570309653482324, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:49.883864", "action": "list_skills", "parameters_digest": 2785128038375033574, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:49.885562", "action": "process_integrity_status", "parameters_digest": 2785128038375033574, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:27:49.887173", "action": "list_skills", "parameters_digest": 7959571281022776529, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:27:49.888807", "action": "run_diagnostics", "parameters_digest": 2785128038375033574, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:37:58.054897", "action": "store_cognitive_state", "parameters_digest": 5470091966892224533, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-11-28T19:37:58.055039", "action": "retrieve_cognitive_state", "parameters_digest": -8113223412216805884, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:37:58.058289", "action": "list_skills", "parameters_digest": -5987232850994149175, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:37:58.059937", "action": "process_integrity_status", "parameters_digest": -5987232850994149175, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T19:37:58.061494", "action": "list_skills", "parameters_digest": -3045842522534414156, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T19:37:58.063101", "action": "run_diagnostics", "parameters_digest": -5987232850994149175, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:03:01.820237", "action": "store_cognitive_state", "parameters_digest": -5049874714823224953, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T20:03:01.820361", "action": "retrieve_cognitive_state", "parameters_digest": -1945244378195632885, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-28T20:03:01.823341", "action": "list_skills", "parameters_digest": 4156673778600347591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:03:01.824875", "action": "process_integrity_status", "parameters_digest": 4156673778600347591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:03:01.826328", "action": "list_skills", "parameters_digest": -6999101239016314048, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T20:03:01.827836", "action": "run_diagnostics", "parameters_digest": 4156673778600347591, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:52:15.066062", "action": "store_cognitive_state", "parameters_digest": 7365486595789529102, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-28T20:52:15.066180", "action": "retrieve_cognitive_state", "parameters_digest": -8683491725698623899, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:52:15.069235", "action": "list_skills", "parameters_digest": 375768715517231582, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:52:15.070793", "action": "process_integrity_status", "parameters_digest": 375768715517231582, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-28T20:52:15.072284", "action": "list_skills", "parameters_digest": -4627543726904615860, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-28T20:52:15.073832", "action": "run_diagnostics", "parameters_digest": 375768715517231582, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-29T09:08:40.297560", "action": "store_cognitive_state", "parameters_digest": -4704067219847573857, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-29T09:08:40.297877", "action": "retrieve_cognitive_state", "parameters_digest": 3403238692710690213, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-29T09:08:40.300944", "action": "list_skills", "parameters_digest": -5812614747227896546, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-29T09:08:40.302500", "action": "process_integrity_status", "parameters_digest": -5812614747227896546, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-29T09:08:40.303977", "action": "list_skills", "parameters_digest": 5681324940366194688, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-29T09:08:40.305528", "action": "run_diagnostics", "parameters_digest": -5812614747227896546, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-30T21:37:13.993001", "action": "store_cognitive_state", "parameters_digest": 8502691297845727483, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-11-30T21:37:13.993122", "action": "retrieve_cognitive_state", "parameters_digest": 6000502581396480988, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-11-30T21:37:13.996429", "action": "list_skills", "parameters_digest": -5229520035854089195, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-30T21:37:13.997996", "action": "process_integrity_status", "parameters_digest": -5229520035854089195, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-11-30T21:37:13.999466", "action": "list_skills", "parameters_digest": -4289329951166230475, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-11-30T21:37:14.001063", "action": "run_diagnostics", "parameters_digest": -5229520035854089195, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T03:42:22.332607", "action": "store_cognitive_state", "parameters_digest": 8591691470820878678, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-01T03:42:22.332736", "action": "retrieve_cognitive_state", "parameters_digest": 4672288642168978739, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T03:42:22.335752", "action": "list_skills", "parameters_digest": 3276431850625502055, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T03:42:22.337323", "action": "process_integrity_status", "parameters_digest": 3276431850625502055, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T03:42:22.338793", "action": "list_skills", "parameters_digest": 7756688299258379292, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-01T03:42:22.340335", "action": "run_diagnostics", "parameters_digest": 3276431850625502055, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T05:43:12.113142", "action": "store_cognitive_state", "parameters_digest": 6321483843895104653, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-01T05:43:12.113262", "action": "retrieve_cognitive_state", "parameters_digest": 7508649180584961565, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-01T05:43:12.116383", "action": "list_skills", "parameters_digest": -6989016731424094998, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T05:43:12.117978", "action": "process_integrity_status", "parameters_digest": -6989016731424094998, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T05:43:12.119466", "action": "list_skills", "parameters_digest": 3201223051949920494, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-01T05:43:12.121032", "action": "run_diagnostics", "parameters_digest": -6989016731424094998, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T07:46:12.868448", "action": "store_cognitive_state", "parameters_digest": 7931667885130143698, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-01T07:46:12.868578", "action": "retrieve_cognitive_state", "parameters_digest": 7656218281841144569, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T07:46:12.871639", "action": "list_skills", "parameters_digest": 7032140178077238941, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T07:46:12.873193", "action": "process_integrity_status", "parameters_digest": 7032140178077238941, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T07:46:12.874675", "action": "list_skills", "parameters_digest": -8508892136962711741, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-01T07:46:12.876212", "action": "run_diagnostics", "parameters_digest": 7032140178077238941, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T09:49:13.466123", "action": "store_cognitive_state", "parameters_digest": -4467793290807973073, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-01T09:49:13.466241", "action": "retrieve_cognitive_state", "parameters_digest": -8118790747195933316, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-01T09:49:13.469282", "action": "list_skills", "parameters_digest": -1131007602682341351, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T09:49:13.470842", "action": "process_integrity_status", "parameters_digest": -1131007602682341351, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T09:49:13.472321", "action": "list_skills", "parameters_digest": 7060529985298246628, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-01T09:49:13.473855", "action": "run_diagnostics", "parameters_digest": -1131007602682341351, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T11:52:44.473021", "action": "store_cognitive_state", "parameters_digest": -2665419832990946929, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-01T11:52:44.473303", "action": "retrieve_cognitive_state", "parameters_digest": 1347553097281394438, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T11:52:44.476343", "action": "list_skills", "parameters_digest": 5806844106653695079, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T11:52:44.477910", "action": "process_integrity_status", "parameters_digest": 5806844106653695079, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T11:52:44.479410", "action": "list_skills", "parameters_digest": -3602728629539012013, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-01T11:52:44.480942", "action": "run_diagnostics", "parameters_digest": 5806844106653695079, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T13:56:47.139929", "action": "store_cognitive_state", "parameters_digest": 1539028615186664701, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-01T13:56:47.140049", "action": "retrieve_cognitive_state", "parameters_digest": -4839969033684306401, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-01T13:56:47.143086", "action": "list_skills", "parameters_digest": 4280783678548406120, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T13:56:47.144662", "action": "process_integrity_status", "parameters_digest": 4280783678548406120, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-01T13:56:47.146148", "action": "list_skills", "parameters_digest": 252629246672183701, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-01T13:56:47.147693", "action": "run_diagnostics", "parameters_digest": 4280783678548406120, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-03T12:48:21.320713", "action": "store_cognitive_state", "parameters_digest": 8348812813760344281, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-12-03T12:48:21.321073", "action": "retrieve_cognitive_state", "parameters_digest": 4848080637791956257, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-03T12:48:21.324165", "action": "list_skills", "parameters_digest": -2473848013242075116, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-03T12:48:21.325733", "action": "process_integrity_status", "parameters_digest": -2473848013242075116, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-03T12:48:21.327232", "action": "list_skills", "parameters_digest": 4279422908653209579, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-03T12:48:21.328800", "action": "run_diagnostics", "parameters_digest": -2473848013242075116, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T07:17:54.987430", "action": "store_cognitive_state", "parameters_digest": 7175739525877298631, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-04T07:17:54.987808", "action": "retrieve_cognitive_state", "parameters_digest": 3034149322620467786, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T07:17:54.990854", "action": "list_skills", "parameters_digest": -7752250491466286459, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T07:17:54.992411", "action": "process_integrity_status", "parameters_digest": -7752250491466286459, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T07:17:54.993906", "action": "list_skills", "parameters_digest": -5793371703909206263, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-04T07:17:54.995576", "action": "run_diagnostics", "parameters_digest": -7752250491466286459, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T09:23:53.723416", "action": "store_cognitive_state", "parameters_digest": 3214901363403895104, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-04T09:23:53.723535", "action": "retrieve_cognitive_state", "parameters_digest": 2241098242591472857, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T09:23:53.726546", "action": "list_skills", "parameters_digest": 3838136724276035620, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T09:23:53.728104", "action": "process_integrity_status", "parameters_digest": 3838136724276035620, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T09:23:53.729578", "action": "list_skills", "parameters_digest": 2977551497540538569, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-04T09:23:53.731134", "action": "run_diagnostics", "parameters_digest": 3838136724276035620, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T11:29:53.887273", "action": "store_cognitive_state", "parameters_digest": 5125404749129164408, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-04T11:29:53.888502", "action": "retrieve_cognitive_state", "parameters_digest": 3955942710842061959, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T11:29:53.891623", "action": "list_skills", "parameters_digest": -1717578933108687792, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T11:29:53.893229", "action": "process_integrity_status", "parameters_digest": -1717578933108687792, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-04T11:29:53.894795", "action": "list_skills", "parameters_digest": -4861981080646317742, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-04T11:29:53.896443", "action": "run_diagnostics", "parameters_digest": -1717578933108687792, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T09:55:44.896807", "action": "store_cognitive_state", "parameters_digest": 4544075628298157716, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-05T09:55:44.897157", "action": "retrieve_cognitive_state", "parameters_digest": -2675284846135097127, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-05T09:55:44.900318", "action": "list_skills", "parameters_digest": 8787725458869469451, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T09:55:44.902044", "action": "process_integrity_status", "parameters_digest": 8787725458869469451, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T09:55:44.903536", "action": "list_skills", "parameters_digest": 4478969488873586748, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T09:55:44.905084", "action": "run_diagnostics", "parameters_digest": 8787725458869469451, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T12:02:41.503939", "action": "store_cognitive_state", "parameters_digest": -9176646954803870518, "status": "success", "latency_ms": 0.13, "error": null}
+{"timestamp": "2026-12-05T12:02:41.504060", "action": "retrieve_cognitive_state", "parameters_digest": -401224730938861079, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-05T12:02:41.507174", "action": "list_skills", "parameters_digest": 7426119842108745609, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T12:02:41.508744", "action": "process_integrity_status", "parameters_digest": 7426119842108745609, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T12:02:41.510236", "action": "list_skills", "parameters_digest": -6088361523457112628, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T12:02:41.511796", "action": "run_diagnostics", "parameters_digest": 7426119842108745609, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T16:10:42.847930", "action": "store_cognitive_state", "parameters_digest": -6616659076494434361, "status": "success", "latency_ms": 0.1, "error": null}
+{"timestamp": "2026-12-05T16:10:42.848047", "action": "retrieve_cognitive_state", "parameters_digest": -100219072688542469, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-05T16:10:42.851085", "action": "list_skills", "parameters_digest": 5969291847526030669, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T16:10:42.852626", "action": "process_integrity_status", "parameters_digest": 5969291847526030669, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T16:10:42.854102", "action": "list_skills", "parameters_digest": 5974584381357268089, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T16:10:42.855636", "action": "run_diagnostics", "parameters_digest": 5969291847526030669, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:11:42.580681", "action": "store_cognitive_state", "parameters_digest": -9148357214556872053, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-05T18:11:42.580812", "action": "retrieve_cognitive_state", "parameters_digest": -2891642479619898171, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-05T18:11:42.583852", "action": "list_skills", "parameters_digest": -7252028851996808241, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:11:42.585400", "action": "process_integrity_status", "parameters_digest": -7252028851996808241, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:11:42.586891", "action": "list_skills", "parameters_digest": -3010424660843681177, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T18:11:42.588427", "action": "run_diagnostics", "parameters_digest": -7252028851996808241, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:20:46.323922", "action": "store_cognitive_state", "parameters_digest": -1279158896963702985, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-05T18:20:46.324052", "action": "retrieve_cognitive_state", "parameters_digest": 3749048501457762312, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:20:46.327223", "action": "list_skills", "parameters_digest": -7549790706703116961, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:20:46.328828", "action": "process_integrity_status", "parameters_digest": -7549790706703116961, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T18:20:46.330340", "action": "list_skills", "parameters_digest": 1193633614196001355, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T18:20:46.331904", "action": "run_diagnostics", "parameters_digest": -7549790706703116961, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T20:35:41.453088", "action": "store_cognitive_state", "parameters_digest": 8325586429522956334, "status": "success", "latency_ms": 0.13, "error": null}
+{"timestamp": "2026-12-05T20:35:41.453219", "action": "retrieve_cognitive_state", "parameters_digest": -2633634422741716652, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-05T20:35:41.456332", "action": "list_skills", "parameters_digest": -4464022826229469942, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T20:35:41.457910", "action": "process_integrity_status", "parameters_digest": -4464022826229469942, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T20:35:41.459412", "action": "list_skills", "parameters_digest": 1260893102031187622, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T20:35:41.460968", "action": "run_diagnostics", "parameters_digest": -4464022826229469942, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T22:42:39.932040", "action": "store_cognitive_state", "parameters_digest": -3957390403630129603, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-12-05T22:42:39.932175", "action": "retrieve_cognitive_state", "parameters_digest": 8581913773734092859, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-05T22:42:39.935367", "action": "list_skills", "parameters_digest": -8579108685049839294, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T22:42:39.936954", "action": "process_integrity_status", "parameters_digest": -8579108685049839294, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-05T22:42:39.938449", "action": "list_skills", "parameters_digest": -8770856016282610178, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-05T22:42:39.940025", "action": "run_diagnostics", "parameters_digest": -8579108685049839294, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T00:50:45.012119", "action": "store_cognitive_state", "parameters_digest": 5092715647002495842, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-12-06T00:50:45.012261", "action": "retrieve_cognitive_state", "parameters_digest": 2066706080242403014, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-06T00:50:45.015432", "action": "list_skills", "parameters_digest": -5572762118102432670, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T00:50:45.017055", "action": "process_integrity_status", "parameters_digest": -5572762118102432670, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T00:50:45.018575", "action": "list_skills", "parameters_digest": 3942579995918656669, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-06T00:50:45.020145", "action": "run_diagnostics", "parameters_digest": -5572762118102432670, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T02:51:42.219986", "action": "store_cognitive_state", "parameters_digest": 2819334730754620495, "status": "success", "latency_ms": 0.12, "error": null}
+{"timestamp": "2026-12-06T02:51:42.220111", "action": "retrieve_cognitive_state", "parameters_digest": -61046862597546429, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T02:51:42.223200", "action": "list_skills", "parameters_digest": -7700538955939030366, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T02:51:42.224780", "action": "process_integrity_status", "parameters_digest": -7700538955939030366, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T02:51:42.226276", "action": "list_skills", "parameters_digest": 1402311588075008931, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-06T02:51:42.227840", "action": "run_diagnostics", "parameters_digest": -7700538955939030366, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T04:52:39.699274", "action": "store_cognitive_state", "parameters_digest": 339039904176825074, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-06T04:52:39.699581", "action": "retrieve_cognitive_state", "parameters_digest": -335128619745737757, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-06T04:52:39.702624", "action": "list_skills", "parameters_digest": 5350631958282814467, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T04:52:39.704171", "action": "process_integrity_status", "parameters_digest": 5350631958282814467, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T04:52:39.705666", "action": "list_skills", "parameters_digest": 9119970575858393766, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-06T04:52:39.707227", "action": "run_diagnostics", "parameters_digest": 5350631958282814467, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T08:54:39.172186", "action": "store_cognitive_state", "parameters_digest": -2782767377075728405, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-06T08:54:39.172307", "action": "retrieve_cognitive_state", "parameters_digest": -2327670707162290464, "status": "success", "latency_ms": 0.01, "error": null}
+{"timestamp": "2026-12-06T08:54:39.175379", "action": "list_skills", "parameters_digest": -2645658464566390431, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T08:54:39.176937", "action": "process_integrity_status", "parameters_digest": -2645658464566390431, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T08:54:39.178427", "action": "list_skills", "parameters_digest": -3393697652242524755, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-06T08:54:39.179972", "action": "run_diagnostics", "parameters_digest": -2645658464566390431, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T09:35:26.850157", "action": "store_cognitive_state", "parameters_digest": 4707649172140150887, "status": "success", "latency_ms": 0.11, "error": null}
+{"timestamp": "2026-12-06T09:35:26.850279", "action": "retrieve_cognitive_state", "parameters_digest": -2190734331874288957, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T09:35:26.853309", "action": "list_skills", "parameters_digest": 9048247214300990173, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T09:35:26.854852", "action": "process_integrity_status", "parameters_digest": 9048247214300990173, "status": "success", "latency_ms": 0.02, "error": null}
+{"timestamp": "2026-12-06T09:35:26.856341", "action": "list_skills", "parameters_digest": -2228576735708776286, "status": "failed", "latency_ms": 0.0, "error": "register_skill is not allowed over the message bus"}
+{"timestamp": "2026-12-06T09:35:26.857873", "action": "run_diagnostics", "parameters_digest": 9048247214300990173, "status": "success", "latency_ms": 0.02, "error": null}

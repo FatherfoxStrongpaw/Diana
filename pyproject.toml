@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diana-cognitive-architecture"
+version = "3.0.0"
+description = "Modular, non-monolithic cognitive architecture: symbolic quartet engines, xLSTM-hypergraph memory, dream cycle, LLM as interface only"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "TBD"}
+
+[tool.setuptools]
+packages = { find = { include = ["cognitive_architecture*", "reasoning_engine*", "core*", "governance*", "security*", "interface_layer*", "foxcore*", "memory*", "memory_system*", "monitoring*", "validation*", "gpu*", "integration*", "config*"] } }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

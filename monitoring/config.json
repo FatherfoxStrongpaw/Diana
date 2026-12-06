@@ -1,0 +1,10 @@
+{
+  "sampling_interval": 1.0,
+  "alert_thresholds": {
+    "memory_fidelity": 0.95,
+    "routing_accuracy": 0.9,
+    "error_rate": 0.05
+  },
+  "retention_days": 30,
+  "enable_visualization": true
+}

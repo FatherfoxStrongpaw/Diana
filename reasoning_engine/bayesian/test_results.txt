@@ -1,0 +1,9 @@
+Bayesian Module Test Results
+============================
+Training samples: 50
+Features: 128
+Training steps: 100
+Final loss: 16138.4850
+Test samples: 5
+Predictions shape: torch.Size([5, 128])
+Uncertainty shape: torch.Size([128])

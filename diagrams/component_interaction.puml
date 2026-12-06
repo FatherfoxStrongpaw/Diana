@@ -1,0 +1,90 @@
+@startuml
+title Diana 3.0 Component Interaction
+
+package "Interface Layer" {
+    [LLM Gateway] as gateway
+    [Task Classifier] as classifier
+    [Response Formatter] as formatter
+}
+
+package "Memory System" {
+    [xLSTM Core] as core
+    [Checkpoint Manager] as checkpoint
+    [State Validator] as validator
+}
+
+package "Reasoning Engines" {
+    [Bayesian Engine] as b_engine
+    [Genetic Engine] as g_engine
+    [Fuzzy Engine] as f_engine
+    [Monte Carlo Engine] as m_engine
+}
+
+package "Security Layer" {
+    [Integrity Checker] as checker
+    [Access Controller] as controller
+    [Audit Logger] as logger
+}
+
+package "Device Management" {
+    [Device Detector] as detector
+    [Resource Allocator] as allocator
+}
+
+gateway --> classifier : Process Input
+classifier --> formatter : Route Task
+classifier --> core : Store Context
+classifier --> b_engine : Bayesian Task
+classifier --> g_engine : Optimization Task
+classifier --> f_engine : Uncertainty Task
+classifier --> m_engine : Simulation Task
+b_engine --> core : Read State
+b_engine --> core : Write State
+g_engine --> core : Read State
+g_engine --> core : Write State
+f_engine --> core : Read State
+f_engine --> core : Write State
+m_engine --> core : Read State
+m_engine --> core : Write State
+b_engine --> formatter : Results
+g_engine --> formatter : Results
+f_engine --> formatter : Results
+m_engine --> formatter : Results
+formatter --> gateway : Final Response
+checker --> core : Verify Integrity
+checker --> b_engine : Verify Integrity
+checker --> g_engine : Verify Integrity
+checker --> f_engine : Verify Integrity
+checker --> m_engine : Verify Integrity
+controller --> all : Enforce Access
+logger --> all : Record Events
+detector --> allocator : Available Devices
+allocator --> b_engine : Allocate GPU
+allocator --> g_engine : Allocate GPU
+allocator --> f_engine : Allocate GPU
+allocator --> m_engine : Allocate GPU
+allocator --> core : Allocate GPU
+
+note right of gateway
+    Entry and exit point
+    Handles all user communication
+end note
+
+note right of core
+    Persistent memory backbone
+    Ensures state continuity
+    4-block xLSTM architecture
+end note
+
+note left of checker
+    SHA-256 based verification
+    Detects unauthorized modifications
+    Protects system integrity
+end note
+
+note left of detector
+    Detects CUDA, MPS, or CPU
+    Enables device-agnostic operation
+    Automatic fallback mechanism
+end note
+@enduml

@@ -1,0 +1,17 @@
+Fuzzy Logic System Test Results - Test 2
+==================================
+Inputs: {'temperature': 70, 'pressure': 80}
+Crisp Outputs: {'speed': np.float64(50.0)}
+Device: cpu
+
+Firing Strengths:
+  Rule: {'condition': {'temperature': 'cold', 'pressure': 'low'}, 'consequence': {'speed': 'slow'}}
+    Strength: 0.0000 (Lower: 0.0000, Upper: 0.0000)
+  Rule: {'condition': {'temperature': 'warm', 'pressure': 'medium'}, 'consequence': {'speed': 'medium'}}
+    Strength: 0.5455 (Lower: 0.5455, Upper: 0.5455)
+  Rule: {'condition': {'temperature': 'hot', 'pressure': 'high'}, 'consequence': {'speed': 'fast'}}
+    Strength: 0.4141 (Lower: 0.2727, Upper: 0.5556)
+  Rule: {'condition': {'temperature': 'hot', 'pressure': 'low'}, 'consequence': {'speed': 'medium'}}
+    Strength: 0.0000 (Lower: 0.0000, Upper: 0.0000)
+  Rule: {'condition': {'temperature': 'cold', 'pressure': 'high'}, 'consequence': {'speed': 'medium'}}
+    Strength: 0.0000 (Lower: 0.0000, Upper: 0.0000)

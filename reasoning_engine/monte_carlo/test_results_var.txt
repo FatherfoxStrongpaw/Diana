@@ -1,0 +1,8 @@
+Monte Carlo Simulation Results - Value at Risk
+==================================
+Samples: 50000
+Expected Return: 0.001260
+Volatility: 0.019628
+VaR (95%): -0.031028
+95% Confidence Interval for VaR: (np.float64(-0.031425792409780676), np.float64(-0.030630470530387706))
+Execution Time: 0.3052s
