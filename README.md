@@ -33,6 +33,24 @@ Designed 2002 (modular, non-monolithic multi-agent architecture), lost to the da
 - `cognitive_architecture/orchestrator.py` — CognitiveOrchestrator: engine routing from real outcome history (`LearningAccumulator.record_outcome` → `adapt_selection`), governance preflight/posttask hooks, dream cycle (`sleep_cycle`), creativity (`generate_creative_variations` with discriminator scoring)
 - `foxcore/adapters/diana_adapter.py` — external integration surface: `execute()`, `reason()`, `respond()`, `register_agent()`
 
+## Talk to Diana — the CLI front door
+
+```bash
+python diana_cli.py                 # interactive REPL
+echo "your question" | python diana_cli.py   # one-shot
+python diana_cli.py --stats         # engine reliability + session stats
+```
+
+In the REPL, anything you type runs through the full cognitive pipeline:
+classification → engine selection (Bayesian / Monte Carlo / Genetic / Fuzzy)
+→ execution → outcome learning. Each answer shows which engine handled it,
+her confidence, and the quality estimate.
+
+Note by design: Diana is an LLM-independent mind — the quartet IS the cognition.
+Plain English is *processed* (routed, reasoned over, learned from), but natural
+conversation requires wiring an LLM voice into `interface_layer/` — which is
+exactly how the architecture separates interface from cognition.
+
 ## Install & test
 
 ```bash
