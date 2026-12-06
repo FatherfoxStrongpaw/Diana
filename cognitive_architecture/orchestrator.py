@@ -656,11 +656,16 @@ class CognitiveOrchestrator:
                 # entry — the gate is the thing that gates the irreversible.
                 # A missing/failed gate therefore aborts the task with a
                 # distinct, loud reason instead of executing ungated.
+                # DIANA_FAILSAFE_STRICT=0 relaxes this to the old fail-open
+                # behavior (loud warning, task proceeds) for local
+                # experiments only; default is strict.
+                strict = os.environ.get('DIANA_FAILSAFE_STRICT', '1') != '0'
                 self._gov_event('fail_safe_gate', error='fail_safe module unavailable')
                 gov['events'].append({'hook': 'fail_safe_gate',
                                       'error': 'fail_safe module unavailable'})
-                gov['abort'] = True
-                gov['abort_reason'] = 'fail_safe_module_unavailable'
+                if strict:
+                    gov['abort'] = True
+                    gov['abort_reason'] = 'fail_safe_module_unavailable'
 
         return gov
 

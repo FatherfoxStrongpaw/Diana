@@ -114,3 +114,19 @@ def test_reversible_tasks_still_fail_open_without_fail_safe(tmp_path, monkeypatc
     monkeypatch.delitem(orch._governance_hooks, "fail_safe", raising=False)
     result = orch.process_task("estimate pi", {}, task_type="estimation")
     assert result.get("success") is True or "error" not in result
+
+
+def test_relaxed_strict_flag_restores_fail_open(tmp_path, monkeypatch):
+    """DIANA_FAILSAFE_STRICT=0 (local experiments only) restores the old
+    fail-open behavior: loud warning recorded, task proceeds. Default is
+    strict (test above)."""
+    orch = _orchestrator(tmp_path)
+    monkeypatch.delitem(orch._governance_hooks, "fail_safe", raising=False)
+    monkeypatch.setenv("DIANA_FAILSAFE_STRICT", "0")
+    result = orch.process_task(
+        "wipe everything", {}, task_type="estimation",
+        params={"irreversible": True},
+    )
+    assert result["governance"].get("abort") is None
+    assert any(e.get("hook") == "fail_safe_gate" and e.get("error")
+               for e in orch.governance_events)
