@@ -183,3 +183,22 @@ Regression checks: original hand-fed experiments 5/5 (thin-evidence hold now
 DETERMINISTIC via the primary-evidence precondition; crater flip intact;
 Gemini's unknown-engine fix intact). Full suite 120/10; smoke_test_stranger
 10/10 on the committed state. Origin untouched (ahead 2, never pushed).
+
+## DREAM AUDIT + CONTINUITY FIX (2026-12-15, commits 41a7a9e + e6cb5e7)
+Audit findings: (A) museum pkls fail load_checkpoint ("Load error: history")
+but CognitiveState.from_dict tolerates the flat record — wrapper-only drift.
+(B) sleep_cycle works end-to-end (6/6 replayed, 10 dreams, 10 insights stored
+with is_dream provenance). (C) THE FINDING: checkpoints restored memory organs
+but the learner woke amnesiac — posteriors 6->0, reliabilities -> 0.5 priors;
+_orchestration.json was a WRITE-ONLY diary; _seed_posteriors_from_history was
+defined but never called; no test anywhere covered save->restore.
+FIXES (commit 41a7a9e): save meta now carries exact posteriors + per-type
+history + FULL outcomes; orchestrator.load_checkpoint (new) restores with
+precedence exact-posteriors > migration > priors; integration.import_museum_
+state (new) re-homes flat records with provenance + recall embedding;
+tests/test_continuity_roundtrip.py 4 tests. Suite 124/10. Smoke had hardcoded
+"120 passed" — stale on first growth; now asserts no-failures (e6cb5e7),
+smoke 10/10. Origin untouched (ahead 4, never pushed).
+Verification of the fixed continuity: exact posterior round-trip bit-identical;
+old-format migration within documented 0.15 tolerance; museum state survives
+checkpoint. Her lessons now survive the night.

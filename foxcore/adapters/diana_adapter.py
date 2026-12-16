@@ -143,15 +143,21 @@ class DianaAdapter:
                     result = {"status": "success", "results": res}
 
                 elif action == "execute_reasoning_task":
-                    # Phase 2 integration
-                    res = self.orchestrator.execute_reasoning_task(
-                        module=parameters.get("module"),
-                        task=parameters.get("task"),
+                    # Gauntlet fix (2026-12-15): was orchestrator.execute_
+                    # reasoning_task(...) — a method that does not exist (the
+                    # real one lives on the integration, one object deeper),
+                    # so this whitelisted capability always AttributeError'd.
+                    # Route through process_task: governed path, same result
+                    # keys ('success'/'result'/'error'/'memory_key') plus
+                    # governance metadata and outcome learning.
+                    res = self.orchestrator.process_task(
+                        task_description=str(parameters.get("task")
+                                             or parameters.get("module") or ""),
                         input_data=parameters.get("input_data", {}),
-                        params=parameters.get("params", {})
+                        task_type=parameters.get("task_type", "decision"),
                     )
-                    result = {"status": "success" if res['success'] else "failed", 
-                              "result": res.get('result'), 
+                    result = {"status": "success" if res['success'] else "failed",
+                              "result": res.get('result'),
                               "error": res.get('error'),
                               "memory_key": res.get('memory_key')}
 

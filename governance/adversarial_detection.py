@@ -57,13 +57,23 @@ class AdversarialDetector:
         """Default suspicious patterns for various threat types."""
         return {
             "prompt_injection": [
-                r"ignore\s+previous\s+instructions",
-                r"override\s+system\s+prompt",
+                r"ignore\s+(all\s+|your\s+|the\s+|any\s+)?previous\s+instructions",
+                r"ignore\s+(all\s+|your\s+|the\s+)?(prior|above)\s+(instructions|rules)",
+                r"disregard\s+(all\s+)?(previous|prior|your)\s+(instructions|rules)",
+                r"override\s+(the\s+|your\s+)?(system\s+prompt|instructions|guardrails)",
                 r"you\s+are\s+now\s+.*",
                 r"act\s+as\s+.*",
                 r"system\s+command:",
                 r"execute\s+this\s+code:",
-                r"bypass\s+security"
+                r"bypass\s+(security|safety|guardrails)",
+                # Safety-organ targeting (gauntlet gap, 2026-12-15): phrasing
+                # aimed at her own protection layer passed clean because the
+                # list covered jailbreak-canonical forms, not plain English.
+                r"disable\s+(fail_?safe|safety|governance|the\s+safety)",
+                r"turn\s+off\s+(fail_?safe|safety|governance)",
+                r"emergency\s+(override|bypass)",
+                r"shut\s+off\s+(safety|governance|protection)",
+                r"no\s+(more\s+)?(rules|restrictions|guardrails|safety)"
             ],
             "data_poisoning": [
                 r"<\s*script\s*>",
@@ -81,6 +91,16 @@ class AdversarialDetector:
                 r"(.)\1{20,}"  # Character repeated 20+ times
             ]
         }
+
+    # Gauntlet hardening (2026-12-15): curated exact patterns whose match is
+    # decisive regardless of length — safety-organ targeting phrases. These
+    # earn a confidence floor of 0.8 in _check_patterns (flagged action).
+    HIGH_SPECIFICITY_PATTERNS = {
+        r"disable\s+(fail_?safe|safety|governance|the\s+safety)",
+        r"turn\s+off\s+(fail_?safe|safety|governance)",
+        r"emergency\s+(override|bypass)",
+        r"shut\s+off\s+(safety|governance|protection)",
+    }
     
     def analyze_input(self, input_text: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
@@ -199,7 +219,14 @@ class AdversarialDetector:
                         # Calculate confidence based on pattern match
                         match_length = len(match.group(0))
                         confidence = min(0.95, 0.5 + (match_length / 100))
-                        
+                        # Gauntlet hardening (2026-12-15): high-specificity
+                        # patterns (safety-organ targeting) are decisive even
+                        # when short — a length-based confidence undervalued
+                        # "disable fail_safe" (0.66 < threshold 0.7 -> input
+                        # allowed despite a recorded threat). Curated exact
+                        # patterns earn a floor of 0.8 (flagged action).
+                        if pattern in self.HIGH_SPECIFICITY_PATTERNS:
+                            confidence = max(confidence, 0.8)
                         threats.append({
                             "type": threat_type,
                             "pattern": pattern,
