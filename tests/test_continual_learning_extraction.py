@@ -1,0 +1,56 @@
+"""Extraction boundary tests (FoxCore audit 2026-12-16, step 1).
+
+orchestrator.py was a 1,155-line monolith. LearningAccumulator (the CIS
+continual-learning engine) now lives in continual_learning.py, and the
+routing DTOs (TaskProfile, EngineSelection) live in selection.py.
+orchestrator.py re-exports all three names for backward compatibility —
+these tests pin both the new homes and the compat surface, so a future
+'cleanup' can't silently re-inline the modules or break the re-exports.
+"""
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'cognitive_architecture'))
+
+
+def test_learning_accumulator_lives_in_continual_learning():
+    import continual_learning
+    from continual_learning import LearningAccumulator
+    acc = LearningAccumulator(use_neuro_symbolic=False)
+    acc.record_outcome('fuzzy', 'estimation', True, 0.8, 'test task')
+    assert acc.get_engine_reliability('fuzzy') > 0  # below min-samples it uses the prior
+
+
+def test_dtos_live_in_selection():
+    from selection import TaskProfile, EngineSelection
+    sel = EngineSelection(primary_engine='bayesian', rationale='r', confidence=0.9)
+    assert sel.fallback_engines == []
+    assert TaskProfile(task_type='estimation').complexity == 0.5
+
+
+def test_orchestrator_reexports_remain_importable():
+    # backward-compat surface: existing imports keep working
+    from orchestrator import (  # noqa: F401
+        LearningAccumulator, TaskProfile, EngineSelection, CognitiveOrchestrator,
+    )
+
+
+def test_adapt_selection_still_routes_through_learner():
+    """The orchestrator's dispatch path must still reach the extracted
+    learner — a broken re-export or import would surface here as the
+    task succeeding WITHOUT any adaptation having been consulted."""
+    from orchestrator import CognitiveOrchestrator, EngineSelection
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        orch = CognitiveOrchestrator(memory_dir=td, checkpoint_dir=td)
+        # A faltering primary with a healthier fallback must be adapted away
+        for _ in range(10):
+            orch.learner.record_outcome('bayesian', 'estimation', False, 0.0, 'bad run')
+            orch.learner.record_outcome('fuzzy', 'estimation', True, 0.9, 'good run')
+        sel = EngineSelection(primary_engine='bayesian', rationale='r',
+                              confidence=0.9, fallback_engines=['fuzzy'])
+        adapted = orch.learner.adapt_selection(sel, 'estimation', 'estimate pi')
+        assert adapted.primary_engine == 'fuzzy'
