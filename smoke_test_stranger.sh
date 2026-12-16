@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# smoke_test_stranger.sh — "the stranger's first five minutes"
+# Simulates a fresh download on an unknown machine: clean local clone,
+# clean venv, documented install order, suite, CLI, adapter, ledger.
+# Run from a checkout of this repo. Local clone only — nothing pushes.
+#
+#   bash smoke_test_stranger.sh
+#
+# Exit 0 iff every check passes.
+set -u
+SRC="$(cd "$(dirname "$0")" && pwd)"
+WORK="${SMOKE_WORKDIR:-/tmp/opencode/diana_stranger}"
+PYBIN="${PYTHON_BIN:-python3}"
+
+pass=0; fail=0
+check() {
+  if [ "$2" -eq 0 ]; then echo "PASS  $1"; pass=$((pass+1))
+  else echo "FAIL  $1"; fail=$((fail+1)); fi
+}
+
+echo "== stranger sim: clone -> $WORK"
+rm -rf "$WORK"
+git clone -q "$SRC" "$WORK"; check "fresh clone" $?
+cd "$WORK" || exit 1
+
+"$PYBIN" -m venv .venv; check "venv (python >=3.12)" $?
+PIP=".venv/bin/pip"; PY=".venv/bin/python"
+
+"$PIP" install -q pytest >/dev/null 2>&1; check "install: pytest (PyPI)" $?
+if [ "${DIANA_CUDA:-0}" != "1" ]; then
+  "$PIP" install -q torch --index-url https://download.pytorch.org/whl/cpu >/dev/null 2>&1
+  check "install: torch (CPU index)" $?
+fi
+"$PIP" install -q -e . >/dev/null 2>&1; check "install: pip install -e . (numpy/xlstm/pyro-ppl)" $?
+
+"$PY" -m pytest tests/ -q > /tmp/opencode/smoke_pytest.out 2>&1
+check "suite: 120 passed / 10 skipped" $?
+grep -q "120 passed" /tmp/opencode/smoke_pytest.out 2>/dev/null; check "suite: exact count verified" $?
+
+echo "Estimate pi by simulation" | timeout 60 "$PY" diana_cli.py >/dev/null 2>&1
+check "CLI: one-shot boots and answers" $?
+
+"$PY" - <<'EOF' >/dev/null 2>&1
+import sys
+sys.path.insert(0, 'foxcore/adapters')
+sys.path.insert(0, 'cognitive_architecture')
+sys.path.insert(0, 'reasoning_engine/hypergraph')
+from diana_adapter import DianaAdapter
+from orchestrator import CognitiveOrchestrator
+orch = CognitiveOrchestrator()
+a = DianaAdapter(orch)
+assert len(a.allowed_actions) > 0, "manifest did not load"
+assert '/home/' not in a.manifest_path, "hardcoded home path leaked"
+EOF
+check "adapter: boots usable from in-repo manifest" $?
+
+mkdir -p "$WORK/smoke"
+DIANA_LEDGER_WRITER=/nonexistent/writer.py "$PY" - <<EOF >/dev/null 2>&1
+import sys, os
+sys.path.insert(0, 'memory')
+import ledger_commits as lc
+h = lc.append_commit({'content': 'smoke'}, ledger_path='$WORK/smoke/ledger.jsonl')
+assert len(h) == 64 and lc.STANDALONE_MODE, "standalone ledger path failed"
+EOF
+check "ledger: standalone fallback commit (no family writer)" $?
+
+echo "== summary: $pass passed, $fail failed"
+[ "$fail" -eq 0 ]

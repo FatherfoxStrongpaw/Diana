@@ -1,3 +1,8 @@
+# [HISTORICAL DOCUMENT — v2-era config, stamped 2025-11-12. Retained per the
+# earliest-version rule as provenance of an earlier machine and era; the
+# hardware section describes the dev box, not the product's requirements.
+# NOT the current spec — see README.md. Banner added 2026-12-15, portability
+# pass (PORTABILITY_AUDIT.md).]
 # Diana 3.0 Configuration
 
 system:

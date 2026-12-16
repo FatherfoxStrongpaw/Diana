@@ -9,6 +9,18 @@ description = "Modular, non-monolithic cognitive architecture: symbolic quartet 
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "MIT"}
+# Runtime deps (2026-12-15: were undeclared; suite imports all four).
+# CPU-only installs: install torch FIRST from the CPU index to avoid the
+# multi-GB CUDA wheel — see bootstrap.sh, which encodes the working order.
+dependencies = [
+    "torch>=2.0",
+    "numpy",
+    "xlstm",
+    "pyro-ppl",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [tool.setuptools]
 packages = { find = { include = ["cognitive_architecture*", "reasoning_engine*", "core*", "governance*", "security*", "interface_layer*", "foxcore*", "memory*", "memory_system*", "monitoring*", "validation*", "gpu*", "integration*", "config*"] } }

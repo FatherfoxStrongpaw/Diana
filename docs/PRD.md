@@ -1,5 +1,12 @@
 # Diana 3.0 Project Requirements Document (PRD)
 
+> **[HISTORICAL DOCUMENT — v2-era, stamped 2025-11-13.]** Retained per the
+> earliest-version rule as provenance of an earlier era. Phases 2-4 below were
+> unchecked here but are implemented in the current tree; the hardware section
+> describes the dev machine; "Python 3.10+" is superseded by pyproject's
+> >=3.12. NOT the current spec — see README.md. Banner added 2026-12-15,
+> portability pass (PORTABILITY_AUDIT.md).
+
 ## 1. Introduction
 
 Diana 3.0 is a cognitive AI architecture that separates linguistic interface from cognitive processing. This document outlines the requirements, design principles, and implementation roadmap for the system.

@@ -23,28 +23,60 @@ Fail closed: append verifies the whole chain before writing; a broken or
 tampered line raises LedgerChainError and NOTHING is appended.
 """
 import importlib.util
+import hashlib
 import json
 import os
 import threading
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-LEDGER_WRITER_PATH = "/home/lee/.hermes-playground/identity/ledger_write.py"
+# Portability (2026-12-15): the ledger writer is family-coupled BY DESIGN
+# (hashing logic is NOT duplicated — see module docstring). Resolution order:
+#   1. DIANA_LEDGER_WRITER env override
+#   2. the family identity writer, if present on this machine
+#   3. inline standalone fallback (same rec_hash contract), flagged via
+#      STANDALONE_MODE so family deployments never silently switch hashers.
+LEDGER_WRITER_FAMILY_PATH = "/home/lee/.hermes-playground/identity/ledger_write.py"
+STANDALONE_MODE = False
 GENESIS = "0" * 64
 
 _lock = threading.Lock()
 _writer = None
 
 
+def _standalone_rec_hash(rec: Dict[str, Any]) -> str:
+    """Standalone fallback: identical contract to the family writer's
+    rec_hash — sha256 over canonical JSON (sort_keys, ensure_ascii=False)
+    of the record minus its 'hash' key. Standalone deployments only."""
+    r = {k: v for k, v in rec.items() if k != "hash"}
+    return hashlib.sha256(
+        json.dumps(r, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
 def _rec_hash(rec: Dict[str, Any]):
-    """Delegate to the identity ledger writer — no duplicated hashing."""
-    global _writer
+    """Delegate to the identity ledger writer — no duplicated hashing.
+    Falls back to the inline standalone hasher only when the family
+    writer is absent (public standalone machines)."""
+    global _writer, STANDALONE_MODE
     if _writer is None:
-        spec = importlib.util.spec_from_file_location("diana_identity_ledger_write",
-                                                      LEDGER_WRITER_PATH)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        _writer = mod
+        writer_path = os.environ.get("DIANA_LEDGER_WRITER")
+        if not writer_path and os.path.exists(LEDGER_WRITER_FAMILY_PATH):
+            writer_path = LEDGER_WRITER_FAMILY_PATH
+        if writer_path and os.path.exists(writer_path):
+            spec = importlib.util.spec_from_file_location(
+                "diana_identity_ledger_write", writer_path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _writer = mod
+        else:
+            if writer_path:
+                print(f"ledger_commits: DIANA_LEDGER_WRITER={writer_path} "
+                      "not found; falling back to standalone hashing")
+            STANDALONE_MODE = True
+            print("ledger_commits: family ledger writer not found; "
+                  "using inline standalone hashing (STANDALONE_MODE)")
+    if STANDALONE_MODE:
+        return _standalone_rec_hash(rec)
     return _writer.rec_hash(rec)
 
 

@@ -32,7 +32,10 @@ from typing import Any, Callable, Dict, List, Optional
 REOPEN_EPSILON = 0.01        # confidences must move more than this to reopen
 OUTSTANDING_MAX_AGE_DAYS = 10  # unanswered asks retire to timed_out
 RESOLVE_MARKER = "re {qid}:"
-DEFAULT_RESOLVER = "sanctuary"
+# Portability (2026-12-15): the resolver is the family bus box by default.
+# Standalone machines: set DIANA_RESOLVER, and/or pass a local post_fn —
+# this store never dials the network itself; the caller injects transport.
+DEFAULT_RESOLVER = os.environ.get("DIANA_RESOLVER", "sanctuary")
 
 
 def contradiction_id(k1: str, k2: str) -> str:

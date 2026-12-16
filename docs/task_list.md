@@ -1,5 +1,11 @@
 # Diana 3.0 Task List
 
+> **[HISTORICAL DOCUMENT — v2-era, stamped 2025-11-13.]** Retained per the
+> earliest-version rule as provenance of an earlier era. The "Next Phase
+> Tasks" below are largely implemented in the current tree. NOT the current
+> roadmap — see README.md and docs/PRD.md banner. Banner added 2026-12-15,
+> portability pass (PORTABILITY_AUDIT.md).
+
 ## Project Status: Integration Complete
 - xLSTM memory system: ✅ Implemented and validated
 - Algorithmic Quartet:

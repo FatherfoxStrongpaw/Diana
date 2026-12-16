@@ -11,9 +11,10 @@ import tempfile
 from typing import Dict, Any
 from unittest.mock import MagicMock
 
-# Add project root to path
+# Add project root to path (portability 2026-12-15: was an absolute path into
+# the dev machine's private tree, which shadow-imported it over this clone).
 import sys
-sys.path.append("/home/lee/.hermes-playground/projects/diana_v3_src")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from integration.cognitive_integration import CognitiveIntegrationSystem
 
 class TestXLSTMMemory(unittest.TestCase):

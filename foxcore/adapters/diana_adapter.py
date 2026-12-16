@@ -17,8 +17,16 @@ logger = logging.getLogger("diana_adapter")
 class DianaAdapter:
     def __init__(self, orchestrator):
         self.orchestrator = orchestrator
-        self.manifest_path = "/home/lee/.hermes-playground/projects/diana_v3_src/config/diana_manifest.yaml"
-        self.journal_path = "/home/lee/.hermes-playground/projects/diana_v3_src/security/reflective_journal.log"
+        # Portability (2026-12-15): resolve paths from env overrides with
+        # portable defaults — the manifest ships in-repo; runtime journal
+        # lives under ~/.diana_v3 (like the ledger). No hardcoded /home/<user>.
+        repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.manifest_path = os.environ.get(
+            "DIANA_MANIFEST_PATH",
+            os.path.join(repo_root, "config", "diana_manifest.yaml"))
+        self.journal_path = os.environ.get(
+            "DIANA_JOURNAL_PATH",
+            os.path.join(os.path.expanduser("~"), ".diana_v3", "reflective_journal.log"))
         
         # Load manifest for whitelist enforcement
         self.allowed_actions = self._load_manifest()

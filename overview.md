@@ -1,4 +1,10 @@
 # Diana 3.0 Cognitive Architecture - Complete Documentation
+
+> **[HISTORICAL DOCUMENT — v2-era, stamped 2025-11-13.]** Retained per the
+> earliest-version rule as provenance of an earlier era. Its "Todo" list has
+> since been implemented; its hardware section describes the dev machine.
+> NOT the current spec — see README.md. Banner added 2026-12-15,
+> portability pass (PORTABILITY_AUDIT.md).
 # Diana 3.0 Project Overview
 
 ## What We're Doing
