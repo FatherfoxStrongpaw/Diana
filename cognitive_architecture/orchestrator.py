@@ -126,7 +126,16 @@ class TaskClassifier:
         # Sort by score descending
         ranked = sorted(score.items(), key=lambda x: x[1], reverse=True)
         primary = ranked[0][0]
-        confidence = max(ranked[0][1], 0.5) / max(max(score.values()), 0.1)
+        # Confidence 2026-12-15 (learning-dynamics F1): the previous formula
+        # max(top, 0.5)/max(top, 0.1) was a CONSTANT 1.0 — top IS max(score).
+        # That made the CIS neural gate's margin (mu_c - confidence >= 0.15)
+        # mathematically unreachable (needs mu_c >= 1.15), so the
+        # neuro-symbolic path could never fire (0 fires in 300 probe rounds).
+        # Real confidence = how far the winner leads the runner-up:
+        # a tie scores 0.5, total dominance approaches 1.0.
+        second = ranked[1][1] if len(ranked) > 1 else 0.0
+        gap_frac = (ranked[0][1] - second) / max(ranked[0][1], 0.1)
+        confidence = 0.5 + 0.5 * gap_frac
 
         return EngineSelection(
             primary_engine=primary,

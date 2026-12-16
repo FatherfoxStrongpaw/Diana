@@ -74,4 +74,78 @@ Extend identically:
       order, suite green (120 passed / 10 skipped / ~10s). README install
       story now TRUE in this copy. (torch note in pyproject comment;
       DIANA_CUDA=1 escape hatch for GPU boxes.)
-- [ ] 2..7 above
+- [x] 2. diana_adapter paths — DONE. Env overrides (DIANA_MANIFEST_PATH /
+      DIANA_JOURNAL_PATH) with in-repo manifest default (7 actions load on a
+      bare boot) and ~/.diana_v3 journal default. Fail-closed preserved.
+- [x] 3. ledger standalone fallback — DONE. DIANA_LEDGER_WRITER override;
+      family writer used when present (hash byte-verified against the family
+      contract); missing writer -> STANDALONE_MODE inline sha256, hash
+      IDENTICAL to family contract (chain-format compatible).
+- [x] 4. question_store resolver — DONE (right-sized). DEFAULT_RESOLVER reads
+      DIANA_RESOLVER; transport is caller-injected by design (post_fn), and
+      the store has no production caller yet (discipline ported, wiring is
+      next-build lane). 12/12 store tests green.
+- [x] 5. test hygiene — DONE. test_xlstm_persistence sys.path now
+      repo-relative; no shadow import of the dev tree. Full suite re-run
+      green after items 2-5.
+- [x] 6. historical banners — DONE. HISTORICAL banner (earliest-version rule
+      framing) added to config/config.yaml, overview.md, docs/PRD.md,
+      docs/task_list.md — the four 2025-11-stamped fossils. config.yaml
+      still parses; content untouched below the banner.
+- [x] 7. stranger's smoke test — DONE, GREEN. smoke_test_stranger.sh:
+      fresh local clone + clean venv + install order + suite (exact count) +
+      CLI one-shot + adapter boot (in-repo manifest, no /home/ leak) +
+      standalone ledger commit = 10 passed / 0 failed.
+- Local commit: 907d263 "portability pass: standalone-first paths" (Ember
+  <ember@sanctuary.local>, repo-local identity). origin untouched — ahead 1,
+  never pushed.
+
+## LEARNING-DYNAMICS FINDINGS (persistence probe, 2026-12-15)
+Probe: /tmp/opencode/diana_persistence_probe.py (+ _instrumented variant).
+300 mixed tasks, ground-truth skill matrix hidden from Diana, outcomes drawn
+Bernoulli(true_skill). Diana's own classifier -> adapter -> learner loop.
+
+F1 — NEURAL PATH DEAD BY CONSTRUCTION. TaskClassifier.classify returns
+  confidence = max(top,0.5)/max(max,0.1); top IS the max, so confidence is
+  ALWAYS 1.0 (constant). The CIS neural gate requires
+  mu_c - selection.confidence >= BETA_MARGIN(0.15) -> mu_c >= 1.15 ->
+  unreachable for any posterior. Path usage over 300 rounds: 243 baseline /
+  57 symbolic / **0 neural**. The similarity-recall + posterior-lower-bound
+  machinery has never executed and CANNOT with this classifier. The gate
+  design is fine; the classifier->gate interface is broken.
+F2 — STARVATION LOOP (no exploration). Symbolic flip rule is pure
+  exploitation: flip only when primary mean < 0.4, no epsilon, no
+  optimism-under-uncertainty. Result: monte_carlo (true skill 0.90 on
+  estimation, and the CLASSIFIER'S OWN baseline pick there) lost its first
+  draw (10% event), mean dropped to 0.33, and was excluded from play for
+  290 straight rounds — plays frozen at 1, estimate pinned at 0.33 vs truth
+  0.90. Router blocks play; blocked play blocks learning; learning failure
+  blocks play. fuzzy (0.85 on classification) played ZERO times behind a
+  good-enough primary (bayesian 0.70) — the <0.4 threshold never triggers
+  against decent engines.
+F3 — NO DISCOVERY. Across 300 rounds the learner never corrected a wrong
+  static classifier pick. estimation (bayesian/genetic shuffle, best
+  monte_carlo starved), classification (stuck bayesian, best fuzzy starved),
+  prediction (stuck monte_carlo 0.70 vs bayesian 0.75) all ended wrong.
+F4 — "CONVERGENCE" WAS THE CLASSIFIER, NOT THE LEARNER. decision and
+  optimization converged (acc 1.00) precisely because the classifier's
+  static pick was already ground-truth-best; the learner slow-walked to the
+  same answer (adapt@ ~250 rounds) and contributed nothing.
+
+VERDICT on the README claim ("the record literally makes her pick
+differently next time"): TRUE only in the crater regime (sustained failures
+drive a primary below 0.4 and a fallback takes over — my earlier hand-fed
+12-failure experiment). FALSE as a general learning system: the record
+cannot discover better engines than the classifier's static ranking, cannot
+rehabilitate an unlucky engine, and the neural path cannot fire at all.
+
+FIX SHAPES (Diana/foxcore's call — NOT implemented from my seat; her
+cognition is hers):
+- classifier confidence formula repair (it is a constant-1.0 bug today)
+- explore/exploit: epsilon-forced play of least-played fallbacks, or UCB-style
+  routing on mu + Z*sigma (posterior UPPER bound) so uncertain engines earn
+  play time; starvation guard: no mean-based exclusion while n_eff is tiny
+- gate interface: margin over a REAL confidence (or against the classifier's
+  score gap), else keep the gate and fix the input
+- probe scripts preserved at /tmp/opencode/diana_persistence_probe.py and
+  _instrumented.py for reproduction

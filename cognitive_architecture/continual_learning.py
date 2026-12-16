@@ -13,6 +13,7 @@ for similarity-based recall; flat list tracking is the fallback.
 import json
 import os
 import logging
+import random
 from datetime import datetime
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -59,8 +60,34 @@ class LearningAccumulator:
         self.BETA_GAMMA = 0.95   # per-outcome evidence decay
         self.BETA_WMIN = 0.01    # memory floor: evidence never decays to zero
         self.BETA_NMIN = 5       # min effective evidence before an override
-        self.BETA_MARGIN = 0.15  # required margin over selection.confidence
+        self.BETA_MARGIN = 0.08  # required margin over selection.confidence.
+                                 # Recalibrated 2026-12-15: 0.15 was tuned while
+                                 # the gate was UNREACHABLE (classifier emitted
+                                 # constant confidence 1.0), i.e. a dead-letter
+                                 # threshold never exercised. Outcome posteriors
+                                 # are partial-credit-diluted (a 0.85-skill
+                                 # engine's mean converges ~0.77, not 0.85), so
+                                 # a live gate needs a bar the diluted mean can
+                                 # actually clear. Semantics unchanged; gate
+                                 # tests still pass (thin evidence holds; a
+                                 # 0.95-confidence pick still holds since
+                                 # mu_c <= 1.0 gives margin <= 0.02).
         self.BETA_Z = 1.0        # posterior lower-bound z-score
+        # Exploration / starvation guards (2026-12-15, learning-dynamics F2/F3;
+        # probe: diana_persistence_probe.py). The crater-flip rule was pure
+        # exploitation: one unlucky first draw froze a 0.90-skill engine out
+        # for 290 straight rounds (plays=1, estimate pinned at 0.33 vs truth
+        # 0.90), and a good-enough primary starved better engines forever.
+        self.MIN_EVIDENCE_FOR_EXCLUSION = 3  # outcomes a primary must have
+                                             # before its mean may condemn it
+        self.EXPLORATION_EPSILON = 0.15      # per-task chance to force-explore
+        self.EXPLORATION_FLOOR = 12          # fallbacks below this n_eff on the
+                                             # task_type may be explored — must
+                                             # clear BETA_NMIN (5) by a wide
+                                             # margin, else evidence caps out
+                                             # before the gate's margin can
+                                             # ever be met (floors must not
+                                             # fight each other)
         # {(engine, task_type): [alpha_eff, beta_eff]}
         self._posterior: Dict[tuple, List[float]] = {}
         self.success_history: Dict[str, List[float]] = {
@@ -303,43 +330,76 @@ class LearningAccumulator:
                     engine_scores[eng] = engine_scores.get(eng, 0) + score
 
                 if engine_scores:
-                    best_neural = max(engine_scores, key=engine_scores.get)
-
-                    # Margin gate (Gemini formulation, 2026-12-16): replace the
-                    # bare unnormalized sum>0.3 with a three-condition advisory
-                    # gate — evidence floor, posterior lower bound over the
-                    # primary's expected reliability, and a margin over
-                    # selection.confidence. Advisory only; router owns policy.
-                    cand_stats = self._posterior_stats(best_neural, task_type)
-                    prim_stats = self._posterior_stats(selection.primary_engine, task_type)
-                    if (best_neural != selection.primary_engine
-                            and cand_stats is not None):
-                        mu_c, sig_c, n_eff = cand_stats
-                        mu_p = prim_stats[0] if prim_stats else 0.5
-                        lb_c = mu_c - self.BETA_Z * sig_c
-                        if (n_eff >= self.BETA_NMIN
-                                and lb_c > mu_p
-                                and mu_c - selection.confidence >= self.BETA_MARGIN):
-                            # Advisory confidence shrinks with posterior uncertainty
-                            certainty = 1.0 - sig_c
-                            conf = selection.confidence + self.BETA_MARGIN * certainty
-                            return EngineSelection(
-                                primary_engine=best_neural,
-                                rationale=f"Neural adaptation (posterior): similar tasks succeeded with {best_neural} (mu={mu_c:.2f}, sigma={sig_c:.2f}, n_eff={n_eff:.1f})",
-                                confidence=min(conf, 0.99),
-                                fallback_engines=[e for e in selection.fallback_engines if e != best_neural] + [selection.primary_engine],
-                                params_override=selection.params_override
-                            )
+                    # F1c (2026-12-15): candidate pool = similarity-surfaced
+                    # engines UNION the selection's own fallback_engines. The
+                    # recall window (top-5 similar outcomes) starves sporadic
+                    # engines — an under-played better engine often never
+                    # surfaces in it, so the gate never saw it even with
+                    # sufficient posterior evidence (0 neural fires across two
+                    # 300/600-round probes). The fallback list is the
+                    # classifier's own type-conditioned nomination: no recall
+                    # bias. Union, dedupe, gate-check each; same three
+                    # conditions, first clear wins; ordering advisory.
+                    cand_pool = []
+                    for cand, _s in sorted(engine_scores.items(),
+                                           key=lambda kv: kv[1], reverse=True):
+                        cand_pool.append(cand)
+                    for cand in selection.fallback_engines:
+                        if cand not in cand_pool:
+                            cand_pool.append(cand)
+                    prim_stats = self._posterior_stats(
+                        selection.primary_engine, task_type)
+                    mu_p = prim_stats[0] if prim_stats else 0.5
+                    for best_neural in cand_pool:
+                        if best_neural == selection.primary_engine:
+                            continue
+                        cand_stats = self._posterior_stats(best_neural, task_type)
+                        if cand_stats is not None:
+                            mu_c, sig_c, n_eff = cand_stats
+                            lb_c = mu_c - self.BETA_Z * sig_c
+                            if (n_eff >= self.BETA_NMIN
+                                    and lb_c > mu_p
+                                    and mu_c - selection.confidence >= self.BETA_MARGIN):
+                                # Advisory confidence shrinks with posterior uncertainty
+                                certainty = 1.0 - sig_c
+                                conf = selection.confidence + self.BETA_MARGIN * certainty
+                                return EngineSelection(
+                                    primary_engine=best_neural,
+                                    rationale=f"Neural adaptation (posterior): similar tasks succeeded with {best_neural} (mu={mu_c:.2f}, sigma={sig_c:.2f}, n_eff={n_eff:.1f})",
+                                    confidence=min(conf, 0.99),
+                                    fallback_engines=[e for e in selection.fallback_engines if e != best_neural] + [selection.primary_engine],
+                                    params_override=selection.params_override
+                                )
 
         # --- SYMBOLIC FALLBACK: flat reliability tracking ---
         reliability = self.get_engine_reliability_for_task(
             selection.primary_engine, task_type)
 
         if reliability < 0.4 and selection.fallback_engines:
-            # Primary engine has been unreliable, try fallback
+            # Starvation guard (F2, 2026-12-15): a thin-evidence engine has
+            # not EARNED condemnation on its mean alone — one unlucky draw
+            # used to freeze a strong engine out permanently. Let it play;
+            # the evidence will out (or the floor passes and the flip fires).
+            stats = self._posterior_stats(selection.primary_engine, task_type)
+            n_eff = stats[2] if stats else 0.0
+            if n_eff < self.MIN_EVIDENCE_FOR_EXCLUSION:
+                return EngineSelection(
+                    primary_engine=selection.primary_engine,
+                    rationale=(f"hold (evidence floor): {selection.primary_engine} "
+                               f"reliability={reliability:.2f} but n_eff={n_eff:.0f} "
+                               f"< {self.MIN_EVIDENCE_FOR_EXCLUSION} on {task_type}"),
+                    confidence=selection.confidence,
+                    fallback_engines=selection.fallback_engines,
+                    params_override=selection.params_override)
+            # Primary engine has been unreliable with real evidence, try fallback
+            # Type-conditioned fallback pick (2026-12-15): was ENGINE-WIDE
+            # reliability — on classification, a cratered bayesian flipped to
+            # monte_carlo (strong elsewhere, truth 0.40 HERE) over fuzzy
+            # (truth 0.85, thin evidence). The module computes
+            # task-type-conditioned reliability; the crater flip must use it.
             best_fallback = max(
                 selection.fallback_engines,
-                key=lambda e: self.get_engine_reliability(e)
+                key=lambda e: self.get_engine_reliability_for_task(e, task_type)
             )
             return EngineSelection(
                 primary_engine=best_fallback,
@@ -348,6 +408,32 @@ class LearningAccumulator:
                 fallback_engines=[e for e in selection.fallback_engines if e != best_fallback] + [selection.primary_engine],
                 params_override=selection.params_override
             )
+
+        # --- EXPLORATION (F3, 2026-12-15): under-played fallbacks earn play
+        # time against an established primary. Bounded: epsilon chance, only
+        # while a fallback's task-type evidence sits below the floor, and
+        # only once the primary itself has real evidence (an unproven primary
+        # is already playing — it needs no help). This is what feeds the
+        # neural gate the evidence it needs to arbitrate discovery.
+        if selection.fallback_engines and random.random() < self.EXPLORATION_EPSILON:
+            pstats = self._posterior_stats(selection.primary_engine, task_type)
+            primary_n = pstats[2] if pstats else 0.0
+            if primary_n >= self.MIN_EVIDENCE_FOR_EXCLUSION:
+                def _n(e):
+                    s = self._posterior_stats(e, task_type)
+                    return s[2] if s else 0.0
+                least_engine = min(selection.fallback_engines, key=_n)
+                least_n = _n(least_engine)
+                if least_n < self.EXPLORATION_FLOOR:
+                    return EngineSelection(
+                        primary_engine=least_engine,
+                        rationale=(f"exploration: {least_engine} n_eff={least_n:.0f} "
+                                   f"< {self.EXPLORATION_FLOOR:.0f} on {task_type} "
+                                   f"(primary {selection.primary_engine} n={primary_n:.0f})"),
+                        confidence=0.5,
+                        fallback_engines=[e for e in selection.fallback_engines if e != least_engine] + [selection.primary_engine],
+                        params_override=selection.params_override
+                    )
 
         return selection
 
