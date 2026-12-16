@@ -591,6 +591,13 @@ class CognitiveOrchestrator:
 
         Fail-open: any governance exception is logged and recorded as an error
         event; the task proceeds regardless. Returns governance metadata dict.
+
+        Strict-screening exception (audit 2026-12-16, teeth test): under
+        DIANA_FAILSAFE_STRICT (default on) a MISSING adversarial or trust
+        hook aborts the task instead of silently downgrading the safety
+        envelope — screening fires on every task, so an absent screener is
+        an ungated run, not a degraded one. DIANA_FAILSAFE_STRICT=0 (local
+        experiments only) restores pure fail-open with loud events.
         """
         gov: Dict[str, Any] = {'hooks_fired': 0, 'events': []}
 
@@ -616,6 +623,20 @@ class CognitiveOrchestrator:
             except Exception as e:
                 self._gov_event('trust_check', error=str(e))
                 gov['events'].append({'hook': 'trust_check', 'error': str(e)})
+
+        # (a2) strict screening gate — same DIANA_FAILSAFE_STRICT contract as
+        # the irreversible fail_safe gate below; missing screening hooks abort
+        # under strict (default) and only log loudly when relaxed.
+        strict = os.environ.get('DIANA_FAILSAFE_STRICT', '1') != '0'
+        for hook_name, reason in (('adversarial', 'adversarial_module_unavailable'),
+                                  ('trust', 'trust_module_unavailable')):
+            if self._governance_hooks.get(hook_name) is None:
+                self._gov_event(hook_name + '_gate', error=reason)
+                gov['events'].append({'hook': hook_name + '_gate', 'error': reason})
+                if strict:
+                    gov['abort'] = True
+                    gov['abort_reason'] = reason
+                    return gov
 
         # (b) fail_safe gate — ONLY for actions marked irreversible.
         # Doctrine: the meatsack gates the irreversible; the hypergraph gates

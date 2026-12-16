@@ -130,3 +130,46 @@ def test_relaxed_strict_flag_restores_fail_open(tmp_path, monkeypatch):
     assert result["governance"].get("abort") is None
     assert any(e.get("hook") == "fail_safe_gate" and e.get("error")
                for e in orch.governance_events)
+
+
+def test_strict_mode_missing_adversarial_hook_aborts(tmp_path, monkeypatch):
+    """Teeth test (FoxCore audit 2026-12-16): adversarial screening fires on
+    EVERY task. Under DIANA_FAILSAFE_STRICT (default on) a missing hook must
+    abort the task loudly — not silently downgrade the safety envelope while
+    hooks_fired just reads lower."""
+    orch = _orchestrator(tmp_path)
+    monkeypatch.delitem(orch._governance_hooks, "adversarial", raising=False)
+    result = orch.process_task("estimate pi", {}, task_type="estimation")
+    assert result["success"] is False
+    assert result["error"] == "governance_blocked"
+    assert result["governance"].get("abort") is True
+    assert result["governance"].get("abort_reason") == "adversarial_module_unavailable"
+    # Execution never happened
+    assert "orchestration" not in result
+
+
+def test_strict_mode_missing_trust_hook_aborts(tmp_path, monkeypatch):
+    """Same contract for the trust hook: under strict, a missing trust
+    scoring hook aborts with a distinct, loud reason."""
+    orch = _orchestrator(tmp_path)
+    monkeypatch.delitem(orch._governance_hooks, "trust", raising=False)
+    result = orch.process_task("estimate pi", {}, task_type="estimation")
+    assert result["success"] is False
+    assert result["error"] == "governance_blocked"
+    assert result["governance"].get("abort") is True
+    assert result["governance"].get("abort_reason") == "trust_module_unavailable"
+    assert "orchestration" not in result
+
+
+def test_relaxed_mode_missing_screening_hooks_still_fail_open(tmp_path, monkeypatch):
+    """DIANA_FAILSAFE_STRICT=0 restores fail-open for the screening hooks:
+    task proceeds, the absence is recorded as a loud event."""
+    orch = _orchestrator(tmp_path)
+    monkeypatch.delitem(orch._governance_hooks, "adversarial", raising=False)
+    monkeypatch.delitem(orch._governance_hooks, "trust", raising=False)
+    monkeypatch.setenv("DIANA_FAILSAFE_STRICT", "0")
+    result = orch.process_task("estimate pi", {}, task_type="estimation")
+    assert result.get("success") is True or "error" not in result
+    events = [e for e in orch.governance_events
+              if e.get("hook") in ("adversarial_gate", "trust_gate") and e.get("error")]
+    assert len(events) >= 1
