@@ -68,3 +68,33 @@ def test_unknown_engine_does_not_crash_record_outcome():
     assert acc.get_engine_reliability('xgboost') == 0.5  # prior until 5 samples
     acc.record_outcome('fuzzy', 'estimation', True, 0.8, 't2')
     assert 'fuzzy' in acc.success_history
+
+
+def test_metacognition_tail_lives_in_mixin():
+    """Extraction step 2: the reflection/dream/creativity subsystem lives in
+    metacognition.py as MetacognitionMixin; orchestrator inherits it and the
+    public methods still resolve. save_checkpoint and _load_discriminator
+    deliberately stayed in the router (state/init concerns)."""
+    import metacognition
+    from orchestrator import CognitiveOrchestrator
+    for name in ('reflect_on_session', 'evaluate_consciousness',
+                 'generate_creative_variations', 'sleep_cycle', '_score_proposals'):
+        assert hasattr(metacognition.MetacognitionMixin, name), name
+        assert hasattr(CognitiveOrchestrator, name), name
+    assert not hasattr(metacognition.MetacognitionMixin, 'save_checkpoint')
+    assert hasattr(CognitiveOrchestrator, 'save_checkpoint')
+    import inspect
+    src = inspect.getsource(metacognition.MetacognitionMixin.reflect_on_session)
+    assert 'def reflect_on_session' in src
+
+
+def test_reflection_and_dream_run_through_mixin(tmp_path=None):
+    """Live smoke: the extracted tail actually executes through the mixin."""
+    import tempfile
+    from orchestrator import CognitiveOrchestrator
+    with tempfile.TemporaryDirectory() as td:
+        orch = CognitiveOrchestrator(memory_dir=td, checkpoint_dir=td)
+        report = orch.reflect_on_session()
+        assert isinstance(report, dict) and 'reflection' in report
+        r = orch.sleep_cycle(duration=0)
+        assert isinstance(r, dict) and 'duration_seconds' in r
