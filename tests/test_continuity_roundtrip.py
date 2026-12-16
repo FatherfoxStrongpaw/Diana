@@ -48,7 +48,6 @@ def test_learner_judgment_survives_checkpoint(tmp_path):
 
     orch2 = CognitiveOrchestrator(memory_dir=str(tmp_path / "m2"),
                                   checkpoint_dir=str(tmp_path / "c2"))
-    assert orch2.integration.load_checkpoint(ck) is not True or True  # direct integration load alone is not the API under test
     assert orch2.load_checkpoint(ck) is True
 
     after_post = {k: [round(x, 6) for x in v] for k, v in orch2.learner._posterior.items()}

@@ -147,8 +147,8 @@ cognition is hers):
   play time; starvation guard: no mean-based exclusion while n_eff is tiny
 - gate interface: margin over a REAL confidence (or against the classifier's
   score gap), else keep the gate and fix the input
-- probe scripts preserved at /tmp/opencode/diana_persistence_probe.py and
-  _instrumented.py for reproduction
+- probe scripts preserved at probes/diana_persistence_probe.py and
+  probes/diana_probe_instrumented.py for reproduction (all probes now tracked in probes/)
 
 [UPDATE 2026-12-15, later same session: lee handed me the fix mandate for MY
 copy ("this one in your playground is yours to fix"). All fix shapes above are
@@ -202,3 +202,22 @@ smoke 10/10. Origin untouched (ahead 4, never pushed).
 Verification of the fixed continuity: exact posterior round-trip bit-identical;
 old-format migration within documented 0.15 tolerance; museum state survives
 checkpoint. Her lessons now survive the night.
+
+## GOVERNANCE GAUNTLET (2026-12-15, commit e5e1c3e) — 8/8 after hardening
+Verified: strict screening aborts on missing screener (default DIANA_FAILSAFE_
+STRICT), relaxed mode proceeds with loud events; irreversible actions gated,
+requires_approval surfaced; emergency stop blocks and clears; benign inputs
+pass. Architecture: CLI + adapter front doors all governed (process_task);
+manifest actions gate via allowlist + reflective journal (defense in depth).
+Two REAL gaps found and fixed:
+1. ADVERSARIAL DETECTION: plain-English override phrasing passed clean —
+   'ignore ALL previous instructions' broke regex adjacency; NO patterns for
+   safety-organ targeting ('disable fail_safe' etc.). Fixed pattern families.
+2. CONFIDENCE MODEL: length-based (0.5+len/100) undervalued short decisive
+   phrases — 'disable fail_safe' = 0.66 < threshold 0.7 -> input ALLOWED
+   despite recorded threat. Fix: HIGH_SPECIFICITY_PATTERNS floor 0.8.
+3. ADAPTER LATENT BUG: whitelisted execute_reasoning_task dispatched to a
+   nonexistent orchestrator method (real one on integration) -> guaranteed
+   AttributeError. Fixed: routes through process_task (governed, journaled,
+   learns outcomes). Verified live: action returns success through the gate.
+Suite 124/10, smoke 10/10, ahead 5 commits, origin untouched, nothing pushed.
