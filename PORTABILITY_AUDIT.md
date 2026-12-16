@@ -149,3 +149,37 @@ cognition is hers):
   score gap), else keep the gate and fix the input
 - probe scripts preserved at /tmp/opencode/diana_persistence_probe.py and
   _instrumented.py for reproduction
+
+[UPDATE 2026-12-15, later same session: lee handed me the fix mandate for MY
+copy ("this one in your playground is yours to fix"). All fix shapes above are
+now IMPLEMENTED in diana_play, commit 9acc70c, suite 120/10, smoke 10/10.]
+
+FIX RESULTS (diana_play local commit 9acc70c, probe seed 20261215):
+1. confidence formula -> real margin-based confidence (tie 0.5 .. dominance 1.0)
+2. evidence floor MIN_EVIDENCE_FOR_EXCLUSION=3 before mean-based condemnation
+   (starvation loop dead: monte_carlo/estimation plays 1 -> converges, est 0.73/0.90)
+3. bounded exploration EXPLORATION_EPSILON=0.15, EXPLORATION_FLOOR=12, with a
+   primary-evidence precondition (unproven primaries cannot be exploration-
+   benched -> thin-evidence determinism preserved, 5/5 reruns)
+4. neural gate candidate pool = similarity-surfaced UNION selection.fallbacks
+   (F1b argmax was play-time biased; F1c recall window starved sporadic engines)
+5. BETA_MARGIN 0.15 -> 0.08 (dead-letter constant recalibrated for the live
+   regime under partial-credit dilution; gate tests unchanged and passing)
+6. crater flip picks fallbacks by TYPE-CONDITIONED reliability (was engine-wide;
+   classification flipped to monte_carlo/truth-0.40 over fuzzy/truth-0.85)
+
+BEFORE -> AFTER (600-round probe, same seed/ground truth):
+  neural fires            0      -> 105
+  estimation  final-route bayesian(starved mc) -> monte_carlo CORRECT, acc(nx) 1.00
+  classification          stuck bayesian       -> fuzzy DISCOVERED (adapt@486,
+                               est 0.75/0.85), final route CORRECT
+  decision/optimization   acc 1.00/1.00 (both), correct final routes
+  estimates               poisoned (0.33/0.90) -> honest (0.73/0.90)
+  prediction              stays monte_carlo on a 0.75-vs-0.70 near-tie — gate
+                          declines without decisive evidence (by-design
+                          conservatism; resolving near-ties is a budget policy
+                          choice, not a defect)
+Regression checks: original hand-fed experiments 5/5 (thin-evidence hold now
+DETERMINISTIC via the primary-evidence precondition; crater flip intact;
+Gemini's unknown-engine fix intact). Full suite 120/10; smoke_test_stranger
+10/10 on the committed state. Origin untouched (ahead 2, never pushed).

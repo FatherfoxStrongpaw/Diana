@@ -456,6 +456,56 @@ class CognitiveIntegrationSystem:
             print(f"Load error: {e}")
             return False
 
+    def import_museum_state(self, path: str) -> Optional[str]:
+        """Import a pre-continuity flat state record (2025-era museum pkl).
+
+        Dream audit 2026-12-15: load_checkpoint rejects flat records ("Load
+        error: 'history'") but CognitiveState.from_dict tolerates them — the
+        drift is wrapper-only. This bridge re-homes a museum record into the
+        live stores with its provenance timestamp preserved, a fresh durable
+        id, and a re-encoded embedding for semantic recall.
+        Returns the new mem_key, or None on unreadable input.
+        """
+        try:
+            with open(path, 'rb') as f:
+                rec = pickle.load(f)
+            if 'history' in rec:  # already a checkpoint bundle, not a state
+                return None
+            state = CognitiveState.from_dict(rec)
+        except Exception as e:
+            print(f"museum import failed for {path}: {e}")
+            return None
+
+        # Same durable-id rule as store_state: derive from the index, not
+        # from this process's history (index outlives process lifetimes).
+        state_ids = [int(k.rsplit('_', 1)[-1]) for k in self.index
+                     if k.rsplit('_', 1)[-1].isdigit()]
+        next_id = (max(state_ids) + 1) if state_ids else 0
+        mem_key = f"state_{next_id}"
+        file_path = os.path.join(self.memory_dir, f"{mem_key}.pkl")
+        with open(file_path, 'wb') as f:
+            pickle.dump(state.to_dict(), f)
+
+        content = f"{state.input_data} >> {state.output_data}"
+        embedding = self._encode_through_xlstm(content)
+        emb_path = None
+        if embedding is not None:
+            self._neural_store[mem_key] = embedding
+            emb_path = os.path.join(self.memory_dir, f"{mem_key}.emb.pt")
+            torch.save(embedding, emb_path)
+
+        self.index[mem_key] = {
+            'timestamp': state.timestamp,
+            'module': state.module,
+            'operation': state.operation,
+            'path': file_path,
+            'embedding_path': emb_path,
+            'imported': True,
+        }
+        self.history.append(state)
+        self._save_index()
+        return mem_key
+
     def get_system_status(self) -> Dict:
         return {
             'history_length': len(self.history),

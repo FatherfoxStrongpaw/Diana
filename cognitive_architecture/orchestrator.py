@@ -4,6 +4,7 @@ Decides which reasoning engine to use, routes tasks, and feeds learnings back th
 """
 
 import sys
+import os
 from pathlib import Path
 
 # Ensure sibling modules are importable (same pattern as run_quartet_test.py)
@@ -611,11 +612,20 @@ class CognitiveOrchestrator(MetacognitionMixin):
         checkpoint_path = self.integration.save_checkpoint(name)
 
         # Also save orchestration metadata
+        # 2026-12-15 (dream audit C): the learner's learned judgment must
+        # survive the checkpoint. Adds the exact Beta posteriors and the
+        # per-type success history (both were previously unwritten — the
+        # file was a write-only diary), and the FULL outcome list (was [-50:]).
         meta = {
             'session_id': self.session_id,
             'tasks_processed': self.tasks_processed,
             'learning_history': self.learner.success_history.copy(),
-            'task_outcomes': self.learner.task_outcomes[-50:],  # last 50
+            'success_history_by_type': {
+                eng: {t: list(v) for t, v in tv.items()}
+                for eng, tv in self.learner.success_history_by_type.items()},
+            'posterior': {f"{eng}|{ttype}": [float(ab[0]), float(ab[1])]
+                          for (eng, ttype), ab in self.learner._posterior.items()},
+            'task_outcomes': self.learner.task_outcomes,
             'timestamp': datetime.now().isoformat()
         }
 
@@ -624,6 +634,58 @@ class CognitiveOrchestrator(MetacognitionMixin):
             json.dump(meta, f, indent=2)
 
         return checkpoint_path
+
+    def load_checkpoint(self, path: str) -> bool:
+        """Restore full orchestration state (identity continuity).
+
+        Dream audit 2026-12-15: integration.load_checkpoint restored the
+        memory organs, but the learner woke amnesiac — posteriors reset to
+        prior, and _orchestration.json (learning_history, task_outcomes) was
+        a write-only diary nothing ever read back. This is that read.
+
+        Continuity precedence: exact saved posteriors (bit-identical) >
+        migration seeded from per-type outcome history (approximate — no
+        evidence decay in the migration) > priors (pre-continuity files).
+        """
+        if not self.integration.load_checkpoint(path):
+            return False
+        meta_path = path.replace('.pkl', '_orchestration.json')
+        if not os.path.exists(meta_path):
+            # Memory restored; learner has nothing to restore from.
+            return True
+        with open(meta_path, 'r') as f:
+            meta = json.load(f)
+
+        learner = self.learner
+        outcomes = list(meta.get('task_outcomes', []))
+        learner.task_outcomes = outcomes
+        max_seq = 0
+        for o in outcomes:
+            flat = o.get('quality', 0.0) if o.get('success') else 0.0
+            if not (flat > 0):
+                flat = 0.0
+            learner.success_history.setdefault(o['engine'], []).append(flat)
+            learner.success_history_by_type.setdefault(o['engine'], {})\
+                                           .setdefault(o['task_type'], [])\
+                                           .append(flat)
+            oid = str(o.get('outcome_id', ''))
+            if oid.startswith('outcome_') and oid.rsplit('_', 1)[-1].isdigit():
+                max_seq = max(max_seq, int(oid.rsplit('_', 1)[-1]))
+        learner._outcome_counter = max_seq + 1
+
+        # Migration first (fills from history), then exact posteriors overlay.
+        learner._seed_posteriors_from_history()
+        for key_str, ab in (meta.get('posterior') or {}).items():
+            eng, _, ttype = key_str.partition('|')
+            learner._posterior[(eng, ttype)] = [float(ab[0]), float(ab[1])]
+        # Explicit per-type history (saved since this fix) beats reconstruction.
+        for eng, tv in (meta.get('success_history_by_type') or {}).items():
+            for t, vals in tv.items():
+                learner.success_history_by_type.setdefault(eng, {})[t] = list(vals)
+
+        self.tasks_processed = meta.get('tasks_processed', self.tasks_processed)
+        self.session_id = meta.get('session_id', self.session_id)
+        return True
 
     # ========================================================================
     # CREATIVITY & CONSCIOUSNESS — Real cognitive capabilities
