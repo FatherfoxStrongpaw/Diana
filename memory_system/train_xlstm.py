@@ -110,6 +110,11 @@ def main():
         "epochs": epochs,
         "train_sequences": len(train),
         "val_sequences": len(val),
+        "architecture": {
+            "n_embd": N_EMBD,
+            "n_hidden": model.block.n_hidden,
+            "vocab": VOCAB,
+        },
     }
     (CKPT_DIR / "run_meta.json").write_text(json.dumps(meta, indent=2))
     print(f"final val loss: {final_val:.4f} (baseline {baseline_val:.4f})")

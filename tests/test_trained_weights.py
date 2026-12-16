@@ -44,3 +44,31 @@ def test_trained_weights_improve_val_loss():
     assert recomputed < baseline, (
         f"recomputed val loss {recomputed:.4f} not better than baseline {baseline:.4f}"
     )
+
+
+@requires_training
+def test_meta_records_architecture():
+    """run_meta.json must record the model architecture, and it must match
+    what build_model() produces now (external review round-two amendment)."""
+    meta = json.loads(META.read_text())
+    arch = meta.get("architecture")
+    if arch is None:
+        pytest.skip("legacy run_meta.json without architecture — retrain to upgrade")
+
+    import sys
+    sys.path.insert(0, str(ROOT / "memory_system"))
+    from train_xlstm import N_EMBD, VOCAB, build_model
+
+    assert arch["n_embd"] == N_EMBD, (
+        f"checkpoint n_embd {arch['n_embd']} != current build_model N_EMBD {N_EMBD}"
+    )
+    assert arch["vocab"] == VOCAB, (
+        f"checkpoint vocab {arch['vocab']} != current build_model VOCAB {VOCAB}"
+    )
+
+    # strict=True is the real fail-fast; the recorded dims just make the
+    # failure readable and catch drift before the load attempt.
+    state = torch.load(CHECKPOINT, map_location="cpu", weights_only=True)
+    model = build_model()
+    model.load_state_dict(state)
+    model.eval()
