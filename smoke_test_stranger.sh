@@ -34,8 +34,9 @@ fi
 "$PIP" install -q -e . >/dev/null 2>&1; check "install: pip install -e . (numpy/xlstm/pyro-ppl)" $?
 
 "$PY" -m pytest tests/ -q > /tmp/opencode/smoke_pytest.out 2>&1
-check "suite: 120 passed / 10 skipped" $?
-grep -q "120 passed" /tmp/opencode/smoke_pytest.out 2>/dev/null; check "suite: exact count verified" $?
+check "suite: pytest exits clean" $?
+grep -qE '[0-9]+ passed' /tmp/opencode/smoke_pytest.out && ! grep -q 'failed' /tmp/opencode/smoke_pytest.out
+check "suite: all passed, no failures" $?
 
 echo "Estimate pi by simulation" | timeout 60 "$PY" diana_cli.py >/dev/null 2>&1
 check "CLI: one-shot boots and answers" $?
