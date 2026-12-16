@@ -79,7 +79,11 @@ class LearningAccumulator:
         # Failures count as 0.0 so the reliability mean actually sees them
         # (previously only successes were appended, inflating reliability).
         flat_score = quality_score if (success and quality_score > 0) else 0.0
-        self.success_history[engine_used].append(flat_score)
+        # Unknown engine: accept it (setdefault) rather than KeyError — the
+        # orchestrator may route to an engine this organ never pre-seeded.
+        # (Bug found blind by Gemini's external review 2026-12-16, verified
+        # by live repro before fix; asymmetry was pre-existing.)
+        self.success_history.setdefault(engine_used, []).append(flat_score)
         type_hist = (self.success_history_by_type
                      .setdefault(engine_used, {})
                      .setdefault(task_type, []))

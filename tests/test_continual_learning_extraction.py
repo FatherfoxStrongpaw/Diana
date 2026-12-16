@@ -54,3 +54,17 @@ def test_adapt_selection_still_routes_through_learner():
                               confidence=0.9, fallback_engines=['fuzzy'])
         adapted = orch.learner.adapt_selection(sel, 'estimation', 'estimate pi')
         assert adapted.primary_engine == 'fuzzy'
+
+
+def test_unknown_engine_does_not_crash_record_outcome():
+    """Gemini's blind find (2026-12-16), verified live before the fix:
+    record_outcome('xgboost', ...) raised KeyError because success_history
+    only pre-seeds the four built-in engines while success_history_by_type
+    used setdefault. An orchestrator that routes to a fifth engine must not
+    crash its own memory organ for the privilege."""
+    from continual_learning import LearningAccumulator
+    acc = LearningAccumulator(use_neuro_symbolic=False)
+    acc.record_outcome('xgboost', 'estimation', True, 0.9, 't1')  # was: KeyError
+    assert acc.get_engine_reliability('xgboost') == 0.5  # prior until 5 samples
+    acc.record_outcome('fuzzy', 'estimation', True, 0.8, 't2')
+    assert 'fuzzy' in acc.success_history
