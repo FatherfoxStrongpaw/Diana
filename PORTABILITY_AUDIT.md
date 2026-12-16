@@ -221,3 +221,24 @@ Two REAL gaps found and fixed:
    AttributeError. Fixed: routes through process_task (governed, journaled,
    learns outcomes). Verified live: action returns success through the gate.
 Suite 124/10, smoke 10/10, ahead 5 commits, origin untouched, nothing pushed.
+
+## MULTI-SEED CHARACTERIZATION (2026-12-15, 8 seeds x 400 rounds)
+Probe now takes argv: rounds + seed. Results (seed 1..8):
+- DETERMINISTIC 8/8: estimation -> monte_carlo every seed (starvation fix +
+  type-conditioned crater flip are structural). acc(non-exploration) = 1.00
+  in essentially every type-seed cell — deliberate routing never worse than
+  best-known. Estimates honest across all 40 cells (poisoning gone).
+- ROBUST 5-6/8: decision, optimization correct or acc-1.00.
+- PROBABILISTIC 3/8: classification DISCOVERED fuzzy in seeds 2/4/8 (neural
+  fires 51/15/64, adapt@338/—/256); others kept bayesian — exploration budget
+  (eps 0.15 -> ~11 candidate plays per 400 rounds) vs margin is the variable.
+  The gate never misfired in any seed.
+- BY DESIGN 0/8: prediction near-tie (0.75 vs 0.70) conservatism holds; seed 6
+  closest (bayesian at acc 0.60).
+- Neural fires per seed: 0,51,0,15,11,5,0,64 — fires track exploration
+  evidence accumulation; 0-fire seeds simply didn't accumulate candidate
+  evidence within 400 rounds.
+VERDICT: structural defects fixed deterministically; second-best-engine
+DISCOVERY SPEED is an exploration-budget POLICY DIAL (eps/floor/margin), not
+a defect. Upstream recommendation if asked: the fix set is sound; tune
+epsilon for faster discovery if the family wants it.

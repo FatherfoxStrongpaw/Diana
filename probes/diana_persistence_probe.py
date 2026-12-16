@@ -7,10 +7,9 @@ Ground truth (hidden from Diana): per task_type, true per-engine success probs.
 Outcome simulation: Bernoulli(true_skill); quality U(0.8,1.0) on win, U(0,0.3) on loss.
 """
 import sys, os, random, statistics, collections
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_REPO, "cognitive_architecture"))
 sys.path.insert(0, os.path.join(_REPO, "reasoning_engine", "hypergraph"))
-
-_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from selection import EngineSelection, TaskProfile
 from continual_learning import LearningAccumulator
 from orchestrator import TaskClassifier
@@ -93,4 +92,9 @@ def run(rounds=300, window=50):
     return summary
 
 if __name__ == "__main__":
-    run()
+    import sys as _sys
+    rounds = int(_sys.argv[1]) if len(_sys.argv) > 1 else 300
+    seed = int(_sys.argv[2]) if len(_sys.argv) > 2 else None
+    if seed is not None:
+        random.seed(seed)  # override the default 20261215 for seed studies
+    run(rounds=rounds)
