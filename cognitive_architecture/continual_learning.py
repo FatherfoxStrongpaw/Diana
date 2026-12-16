@@ -48,6 +48,21 @@ class LearningAccumulator:
     def __init__(self, use_neuro_symbolic: bool = True):
         # Minimum outcomes before flat reliability is trusted over the prior
         self.MIN_SAMPLES_FOR_RELIABILITY = 5
+        # --- Beta-posterior state (Gemini formulation 2026-12-16, FoxCore
+        # amendments: migration seeding, per-outcome decay, honest caveat) ---
+        # NOTE: decayed counts are not a strict Bayesian posterior (decayed
+        # "counts" are not likelihood-weighted evidence); this is the standard
+        # discounting-Beta heuristic for non-stationary bandits. Documented
+        # here so nobody later "discovers" it as a flaw.
+        self.BETA_ALPHA0 = 1.0   # prior pseudo-successes (mean 0.5, wide)
+        self.BETA_BETA0 = 1.0    # prior pseudo-failures
+        self.BETA_GAMMA = 0.95   # per-outcome evidence decay
+        self.BETA_WMIN = 0.01    # memory floor: evidence never decays to zero
+        self.BETA_NMIN = 5       # min effective evidence before an override
+        self.BETA_MARGIN = 0.15  # required margin over selection.confidence
+        self.BETA_Z = 1.0        # posterior lower-bound z-score
+        # {(engine, task_type): [alpha_eff, beta_eff]}
+        self._posterior: Dict[tuple, List[float]] = {}
         self.success_history: Dict[str, List[float]] = {
             'bayesian': [],
             'genetic': [],
@@ -88,6 +103,15 @@ class LearningAccumulator:
                      .setdefault(engine_used, {})
                      .setdefault(task_type, []))
         type_hist.append(flat_score)
+
+        # Beta-posterior update: decay evidence toward the prior, add s/f
+        # (partial credit: a 0.1-quality "win" is not a clean success)
+        key = (engine_used, task_type)
+        a, b = self._posterior.get(key, [self.BETA_ALPHA0, self.BETA_BETA0])
+        g, w = self.BETA_GAMMA, self.BETA_WMIN
+        a = self.BETA_ALPHA0 + max(w, g * (a - self.BETA_ALPHA0)) + flat_score
+        b = self.BETA_BETA0 + max(w, g * (b - self.BETA_BETA0)) + (1.0 - flat_score)
+        self._posterior[key] = [a, b]
 
         outcome = {
             'timestamp': datetime.now().isoformat(),
@@ -158,18 +182,38 @@ class LearningAccumulator:
         weights = np.exp(np.linspace(-2.0, 0.0, len(recent)))
         return float(np.average(recent, weights=weights))
 
-    def get_engine_reliability_for_task(self, engine: str, task_type: str) -> float:
-        """Task-type conditioned reliability (0-1).
+    def _posterior_stats(self, engine: str, task_type: str):
+        """Decayed Beta posterior (mean, std, effective evidence) for
+        (engine, task_type). Falls back to None when no evidence exists."""
+        ab = self._posterior.get((engine, task_type))
+        if ab is None:
+            return None
+        a, b = ab
+        n = a + b
+        mean = a / n
+        var = (a * b) / (n * n * (n + 1.0))
+        n_eff = (a - self.BETA_ALPHA0) + (b - self.BETA_BETA0)
+        return mean, var ** 0.5, n_eff
 
-        Falls back to the engine-wide reliability until enough outcomes
-        exist for this specific (engine, task_type) pair.
-        """
-        hist = self.success_history_by_type.get(engine, {}).get(task_type, [])
-        if len(hist) < 3:
+    def _seed_posteriors_from_history(self):
+        """Migration: convert existing success_history_by_type lists into
+        posterior mass so deployed states don't reset to prior on upgrade.
+        Organic-vs-migrated mass is within test tolerance (0.15)."""
+        for engine, by_type in self.success_history_by_type.items():
+            for task_type, hist in by_type.items():
+                a = self.BETA_ALPHA0 + sum(hist)
+                b = self.BETA_BETA0 + sum(1.0 - s for s in hist)
+                self._posterior[(engine, task_type)] = [a, b]
+
+    def get_engine_reliability_for_task(self, engine: str, task_type: str) -> float:
+        """Task-type conditioned reliability (0-1) — decayed Beta posterior
+        mean (upgrade 2026-12-16: was a recency-weighted flat average with a
+        hard N=5 cliff; now smooth uncertainty shrinkage toward the prior).
+        Falls back to engine-wide flat reliability when no posterior exists."""
+        stats = self._posterior_stats(engine, task_type)
+        if stats is None:
             return self.get_engine_reliability(engine)
-        recent = hist[-20:]
-        weights = np.exp(np.linspace(-2.0, 0.0, len(recent)))
-        return float(np.average(recent, weights=weights))
+        return float(stats[0])
 
     def find_similar_outcomes(self, task_description: str, task_type: str,
                               top_k: int = 5) -> List[Dict[str, Any]]:
@@ -223,8 +267,13 @@ class LearningAccumulator:
                             'engine': o['engine'],
                             'task_type': o['task_type'],
                             'success': o['success'],
-                            'quality': o['quality'],
-                            'similarity': 0.0
+                            'quality': o.get('quality', 1.0),
+                            # flat supplements carry a modest fixed similarity —
+                            # missing this key crashed the weighting loop in
+                            # adapt_selection whenever neural hits < top_k
+                            # (latent crash found by the margin-gate tests,
+                            # 2026-12-16)
+                            'similarity': 0.5,
                         })
                         if len(similar) >= top_k:
                             break
@@ -255,17 +304,32 @@ class LearningAccumulator:
 
                 if engine_scores:
                     best_neural = max(engine_scores, key=engine_scores.get)
-                    neural_score = engine_scores[best_neural]
 
-                    # If neural evidence strongly favors a different engine
-                    if best_neural != selection.primary_engine and neural_score > 0.3:
-                        return EngineSelection(
-                            primary_engine=best_neural,
-                            rationale=f"Neural adaptation: similar tasks succeeded with {best_neural} (score={neural_score:.2f})",
-                            confidence=selection.confidence * 0.9,
-                            fallback_engines=[e for e in selection.fallback_engines if e != best_neural] + [selection.primary_engine],
-                            params_override=selection.params_override
-                        )
+                    # Margin gate (Gemini formulation, 2026-12-16): replace the
+                    # bare unnormalized sum>0.3 with a three-condition advisory
+                    # gate — evidence floor, posterior lower bound over the
+                    # primary's expected reliability, and a margin over
+                    # selection.confidence. Advisory only; router owns policy.
+                    cand_stats = self._posterior_stats(best_neural, task_type)
+                    prim_stats = self._posterior_stats(selection.primary_engine, task_type)
+                    if (best_neural != selection.primary_engine
+                            and cand_stats is not None):
+                        mu_c, sig_c, n_eff = cand_stats
+                        mu_p = prim_stats[0] if prim_stats else 0.5
+                        lb_c = mu_c - self.BETA_Z * sig_c
+                        if (n_eff >= self.BETA_NMIN
+                                and lb_c > mu_p
+                                and mu_c - selection.confidence >= self.BETA_MARGIN):
+                            # Advisory confidence shrinks with posterior uncertainty
+                            certainty = 1.0 - sig_c
+                            conf = selection.confidence + self.BETA_MARGIN * certainty
+                            return EngineSelection(
+                                primary_engine=best_neural,
+                                rationale=f"Neural adaptation (posterior): similar tasks succeeded with {best_neural} (mu={mu_c:.2f}, sigma={sig_c:.2f}, n_eff={n_eff:.1f})",
+                                confidence=min(conf, 0.99),
+                                fallback_engines=[e for e in selection.fallback_engines if e != best_neural] + [selection.primary_engine],
+                                params_override=selection.params_override
+                            )
 
         # --- SYMBOLIC FALLBACK: flat reliability tracking ---
         reliability = self.get_engine_reliability_for_task(

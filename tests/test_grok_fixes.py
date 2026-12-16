@@ -99,8 +99,13 @@ def test_task_type_conditioning():
         acc.record_outcome('fuzzy', 'optimization', False, 0.0, 'x')
     for _ in range(6):
         acc.record_outcome('fuzzy', 'classification', True, 1.0, 'x')
-    assert acc.get_engine_reliability_for_task('fuzzy', 'optimization') == 0.0
-    assert acc.get_engine_reliability_for_task('fuzzy', 'classification') == 1.0
+    # Contract updated 2026-12-16 (Beta-posterior upgrade): the weak prior
+    # (1,1) keeps point estimates off 0.0/1.0 by design — no cliff, and an
+    # engine is never *known* to be impossible from finite evidence. The
+    # routing-relevant contract is the 0.4 fallback threshold plus the
+    # conditioning gap between the two task types.
+    assert acc.get_engine_reliability_for_task('fuzzy', 'optimization') < 0.4
+    assert acc.get_engine_reliability_for_task('fuzzy', 'classification') > 0.7
 
 
 def test_task_conditioning_falls_back_to_engine_wide_when_thin():
