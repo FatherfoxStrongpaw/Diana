@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CHECKPOINT = ROOT / "checkpoints" / "xlstm_trained.pt"
 META = ROOT / "checkpoints" / "run_meta.json"
 
+# Hoisted (external audit round three): both test functions need
+# memory_system on sys.path — insert once, not per test invocation.
+import sys
+
+sys.path.insert(0, str(ROOT / "memory_system"))
+
 requires_training = pytest.mark.skipif(
     not (META.exists() and CHECKPOINT.exists()),
     reason="trained weights not built — run memory_system/train_xlstm.py",
@@ -25,8 +31,6 @@ def test_trained_weights_improve_val_loss():
     final = meta["final_val_loss"]
 
     # Independent recomputation from the saved checkpoint (same eval fn, fresh load)
-    import sys
-    sys.path.insert(0, str(ROOT / "memory_system"))
     from train_xlstm import build_model, evaluate
 
     state = torch.load(CHECKPOINT, map_location="cpu", weights_only=True)
@@ -55,12 +59,18 @@ def test_meta_records_architecture():
     if arch is None:
         pytest.skip("legacy run_meta.json without architecture — retrain to upgrade")
 
-    import sys
-    sys.path.insert(0, str(ROOT / "memory_system"))
     from train_xlstm import N_EMBD, VOCAB, build_model
+
+    model = build_model()
+    for key in ("n_embd", "n_hidden", "vocab"):
+        assert key in arch, f"run_meta.json architecture missing key {key!r}"
 
     assert arch["n_embd"] == N_EMBD, (
         f"checkpoint n_embd {arch['n_embd']} != current build_model N_EMBD {N_EMBD}"
+    )
+    assert arch["n_hidden"] == model.block.n_hidden, (
+        f"checkpoint n_hidden {arch['n_hidden']} != current build_model "
+        f"n_hidden {model.block.n_hidden}"
     )
     assert arch["vocab"] == VOCAB, (
         f"checkpoint vocab {arch['vocab']} != current build_model VOCAB {VOCAB}"

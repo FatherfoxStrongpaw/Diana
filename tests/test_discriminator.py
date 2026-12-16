@@ -149,3 +149,26 @@ class TestTraining:
         src = inspect.getsource(td.train)
         assert "penalty" in src
         assert "violated" in src
+
+
+class TestCommittedCheckpoint:
+    """External audit round three: the committed discriminator.pt was only
+    ever exercised through the orchestrator's silent-degrade path (load
+    failure -> None + logger.warning). Load it directly so a broken or
+    drifted artifact fails loudly here instead of silently vanishing."""
+
+    def test_committed_checkpoint_loads_strict(self):
+        ckpt = ROOT / "reasoning_engine" / "adversarial" / "discriminator.pt"
+        if not ckpt.exists():
+            pytest.skip("discriminator.pt not committed/built")
+        disc = Discriminator()
+        state = torch.load(str(ckpt), map_location="cpu", weights_only=False)
+        if isinstance(state, dict) and "state_dict" in state:
+            state = state["state_dict"]
+        disc.load_state_dict(state)  # strict=True: shape drift fails loudly
+        disc.eval()
+        torch.manual_seed(7)
+        emb = torch.randn(2, EMBED_DIM)
+        ctx = torch.rand(2, CONTEXT_DIM)
+        scores = disc.score(emb, ctx)
+        assert ((scores >= 0.0) & (scores <= 1.0)).all()

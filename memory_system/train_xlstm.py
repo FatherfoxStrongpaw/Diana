@@ -99,10 +99,14 @@ def main():
         if (epoch + 1) % 5 == 0 or epoch == epochs - 1:
             final_epoch_loss = epoch_loss / max(n, 1)
             print(f"epoch {epoch+1}/{epochs}: train loss {final_epoch_loss:.4f}")
-            torch.save(model.state_dict(), CKPT_DIR / "xlstm_trained.pt")
+            tmp = CKPT_DIR / "xlstm_trained.pt.tmp"
+            torch.save(model.state_dict(), tmp)
+            tmp.replace(CKPT_DIR / "xlstm_trained.pt")
 
     final_val = evaluate(model, DATA)
-    torch.save(model.state_dict(), CKPT_DIR / "xlstm_trained.pt")
+    tmp = CKPT_DIR / "xlstm_trained.pt.tmp"
+    torch.save(model.state_dict(), tmp)
+    tmp.replace(CKPT_DIR / "xlstm_trained.pt")
     meta = {
         "baseline_val_loss": round(baseline_val, 4),
         "final_val_loss": round(final_val, 4),
@@ -116,7 +120,9 @@ def main():
             "vocab": VOCAB,
         },
     }
-    (CKPT_DIR / "run_meta.json").write_text(json.dumps(meta, indent=2))
+    tmp_meta = CKPT_DIR / "run_meta.json.tmp"
+    tmp_meta.write_text(json.dumps(meta, indent=2))
+    tmp_meta.replace(CKPT_DIR / "run_meta.json")
     print(f"final val loss: {final_val:.4f} (baseline {baseline_val:.4f})")
     print(json.dumps(meta))
 
