@@ -185,15 +185,8 @@ class SandboxExecutorV5:
 
     # --- governance veto seam (Level-3, TIGHT) --------------------------------
 
-    def _governance_veto(self, code: str):
-        """Return a refusal dict when governance vetoes `code`, else None.
-
-        Fail-open discipline: unset gate, missing organ, or organ exception
-        all mean 'no veto' — the seam may only ever ADD safety, never become
-        a new single point of failure in front of execution.
-        """
-        if os.environ.get("DIANA_GOVERNANCE_ENFORCE") != "1":
-            return None
+    def _resolve_governance_validator(self):
+        """Lazy organ resolution shared by enforce + shadow paths."""
         validator = getattr(self, "governance_validator", None)
         if validator is None:
             try:
@@ -205,6 +198,40 @@ class SandboxExecutorV5:
             except Exception as e:  # organ unavailable -> fail-open
                 logger.warning("Governance organ unavailable (fail-open): %s", e)
                 return None
+        return validator
+
+    def _governance_veto(self, code: str):
+        """Return a refusal dict when governance vetoes `code`, else None.
+
+        Fail-open discipline: unset gate, missing organ, or organ exception
+        all mean 'no veto' — the seam may only ever ADD safety, never become
+        a new single point of failure in front of execution.
+        """
+        if os.environ.get("DIANA_GOVERNANCE_ENFORCE") != "1":
+            # Shadow mode (2026-12-25): observe-only. Consult the organ,
+            # record would-be vetoes (provenance='governance-shadow'),
+            # NEVER refuse. This is the data source for lee's enforce-flip
+            # decision — same SHADOW->enforce precedent as every organ.
+            if os.environ.get("DIANA_GOVERNANCE_SHADOW") == "1":
+                validator = self._resolve_governance_validator()
+                if validator is None:
+                    return None
+                try:
+                    verdict = validator.evaluate_operation(
+                        {"type": "sandbox_execution", "command": code})
+                except Exception as e:
+                    logger.warning("Governance shadow consult failed: %s", e)
+                    return None
+                if not verdict.get("operation_approved", True):
+                    logger.info("GOVERNANCE SHADOW: would veto: %.120s",
+                                code.replace("\n", " "))
+                    self._record_veto(code, verdict,
+                                      provenance="governance-shadow")
+                return None
+            return None
+        validator = self._resolve_governance_validator()
+        if validator is None:
+            return None
         try:
             verdict = validator.evaluate_operation(
                 {"type": "sandbox_execution", "command": code})
@@ -226,11 +253,13 @@ class SandboxExecutorV5:
             "violations": verdict.get("violations", []),
         }
 
-    def _record_veto(self, code: str, verdict: dict) -> None:
+    def _record_veto(self, code: str, verdict: dict,
+                     provenance: str = "governance-veto") -> None:
         """Hash-chained receipt into the outcome ledger.
 
-        provenance='governance-veto' is what the bus digest greps for.
-        label_source='external' — a veto is an external verdict on the op,
+        provenance is what the bus digest greps for ('governance-veto' for
+        real vetoes, 'governance-shadow' for would-be vetoes under shadow).
+        label_source='external' — a verdict is an external verdict on the op,
         never one of Diana's self-grades; honest-data discipline holds.
         Receipt failure never reopens the gate: the refusal already stands.
         """
@@ -249,7 +278,7 @@ class SandboxExecutorV5:
                 timestamp=_time.time(),
                 success=False,
                 quality=0.0,
-                provenance="governance-veto",
+                provenance=provenance,
                 label_source="external",
                 notes=json.dumps(verdict.get("violations", []),
                                  sort_keys=True)[:500],

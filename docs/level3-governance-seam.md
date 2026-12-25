@@ -58,6 +58,7 @@ CIS `integration/cognitive_integration.py`:
 | `DIANA_GOVERNANCE=1` | Governance organs armed (block 6). |
 | `DIANA_SANDBOX=1` | Executor attached to CIS (block 7), shares organ. |
 | `DIANA_GOVERNANCE_ENFORCE=1` | Veto ACTIVE at the sandbox entry. |
+| `DIANA_GOVERNANCE_SHADOW=1` | Observe-only: organ consulted, would-be vetoes logged (`provenance='governance-shadow'`), never refuses. The data source for the enforce-flip decision. Ignored when ENFORCE is active. |
 | `DIANA_LEDGER_PATH` | Override ledger path (default `~/.diana_v3/ledger/outcomes.jsonl`). |
 
 ## Verification (all watched, not claimed)
@@ -104,8 +105,10 @@ CIS `integration/cognitive_integration.py`:
    Verdict passes through unedited; funnel never raises. Tests 4/4 (RED
    first); live CIS probe: funnel veto under enforce, clean handling gate-off.
    Future consumers (v5.1 self-coding, bus-driven ops) MUST use this funnel.
-2. **Enforce flip:** default posture is gate-off; `DIANA_GOVERNANCE_ENFORCE=1`
-   in her boot environment is lee's key.
+2. **Enforce flip:** default posture is gate-off; run `DIANA_GOVERNANCE_SHADOW=1`
+   first (added 2026-12-25) to accumulate would-be-veto data on real traffic,
+   then flip `DIANA_GOVERNANCE_ENFORCE=1` in her boot environment when the
+   shadow log shows it only ever catches real hazards. lee's key either way.
 3. **Portability:** resolved 2026-12-25. Blocks 6/7 resolve the transplant
    dir via `transplant_dir()`: `DIANA_TRANSPLANT_DIR` env override >
    repo-relative `transplant/` > legacy absolute sanctuary path.

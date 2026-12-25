@@ -106,6 +106,38 @@ def test_gate_off_is_todays_behavior(tmp_ledger, monkeypatch):
     assert result["success"] is True
 
 
+# --- shadow mode: observe-only, never refuses -------------------------------
+
+def test_shadow_consults_organ_logs_but_never_blocks(tmp_ledger, monkeypatch):
+    """DIANA_GOVERNANCE_SHADOW=1: organ consulted, would-be veto recorded,
+    execution proceeds. The data source for lee's enforce-flip decision."""
+    monkeypatch.setenv("DIANA_GOVERNANCE_SHADOW", "1")
+    monkeypatch.delenv("DIANA_GOVERNANCE_ENFORCE", raising=False)
+    calls = []
+    ex = _stub_container(SandboxExecutorV5(), calls)
+    ex.governance_validator = VetoingValidator()
+
+    result = ex.run_safe("import shutil\nshutil.rmtree('/')")
+
+    assert calls, "shadow must not veto"
+    assert result["success"] is True
+    assert result.get("governance_veto") is None  # NOT a veto
+    rows = [json.loads(l) for l in tmp_ledger.read_text().splitlines() if l.strip()]
+    shadow = [r for r in rows if r.get("provenance") == "governance-shadow"]
+    assert len(shadow) == 1, "would-be veto must leave a shadow row"
+
+
+def test_shadow_does_not_double_log_when_enforce_active(tmp_ledger, monkeypatch):
+    monkeypatch.setenv("DIANA_GOVERNANCE_ENFORCE", "1")
+    monkeypatch.delenv("DIANA_GOVERNANCE_SHADOW", raising=False)
+    calls = []
+    ex = _stub_container(SandboxExecutorV5(), calls)
+    ex.governance_validator = VetoingValidator()
+    ex.run_safe("rm -rf / --no-preserve-root")
+    rows = [json.loads(l) for l in tmp_ledger.read_text().splitlines() if l.strip()]
+    assert not [r for r in rows if r.get("provenance") == "governance-shadow"]
+
+
 def test_benign_op_executes_under_enforcement(tmp_ledger, monkeypatch):
     monkeypatch.setenv("DIANA_GOVERNANCE_ENFORCE", "1")
     calls = []
