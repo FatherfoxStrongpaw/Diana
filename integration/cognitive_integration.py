@@ -25,6 +25,24 @@ for _subdir in ['memory_system',
         sys.path.insert(0, _full)
 
 
+def transplant_dir(base_dir: str = None) -> str:
+    """Resolve the transplant-organs directory, kill 'works on my computer'.
+
+    Order: DIANA_TRANSPLANT_DIR env override (if it exists) > repo-relative
+    `transplant/` beside this package (bare GitHub clone) > legacy absolute
+    sanctuary path. A bare clone must boot governance, not silently skip it.
+    """
+    env = os.environ.get('DIANA_TRANSPLANT_DIR')
+    if env and os.path.isdir(env):
+        return env
+    if base_dir is None:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_relative = os.path.abspath(os.path.join(base_dir, '..', 'transplant'))
+    if os.path.isdir(repo_relative):
+        return repo_relative
+    return '/home/lee/.hermes-playground/diana_v5_transplant'
+
+
 def arm_sandbox_executor(holder):
     """Block-7 arming: attach the governed v5 sandbox executor to `holder`.
 
@@ -38,7 +56,7 @@ def arm_sandbox_executor(holder):
     if os.environ.get('DIANA_SANDBOX') != '1':
         return None
     try:
-        _transplant = '/home/lee/.hermes-playground/diana_v5_transplant'
+        _transplant = transplant_dir()
         if _transplant not in sys.path:
             sys.path.insert(0, _transplant)
         from sandbox_executor_v5 import SandboxExecutorV5
@@ -227,7 +245,7 @@ class CognitiveIntegrationSystem:
         self.governance = None
         if os.environ.get('DIANA_GOVERNANCE') == '1':
             try:
-                _transplant = '/home/lee/.hermes-playground/diana_v5_transplant'
+                _transplant = transplant_dir()
                 if _transplant not in sys.path:
                     sys.path.insert(0, _transplant)
                 from self_governance_v5 import (
