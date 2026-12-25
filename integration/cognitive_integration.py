@@ -43,6 +43,36 @@ def transplant_dir(base_dir: str = None) -> str:
     return '/home/lee/.hermes-playground/diana_v5_transplant'
 
 
+def execute_operation(holder, command: str, op_type: str = "shell") -> dict:
+    """Step 2 (2026-12-25): THE governed execution funnel.
+
+    Survey receipt: her core tree has no shell-out call sites — this funnel
+    exists so it stays that way. Any future execution path (v5.1 self-coding,
+    bus-driven ops) must go through here:
+      - sandbox armed   -> delegate; the governance veto lives inside the
+                           executor entry (tight seam, DIANA_GOVERNANCE_ENFORCE).
+      - sandbox unarmed -> REFUSE, fail-closed. Sandbox-first doctrine:
+                           no sandbox = no execution, never 'execute anyway'.
+    The executor's verdict passes through unedited — the funnel adds
+    refusal-on-unarmed and crash containment, never its own opinions.
+    """
+    executor = getattr(holder, "sandbox_executor", None)
+    if executor is None:
+        return {
+            "success": False,
+            "sandbox_unavailable": True,
+            "error": ("Refused: sandbox executor not armed "
+                      "(DIANA_SANDBOX=1). Sandbox-first doctrine: nothing "
+                      "executes outside the box."),
+        }
+    try:
+        if op_type == "shell":
+            return executor.execute(command)
+        return executor.run_safe(command)
+    except Exception as e:  # noqa: BLE001 — containment, never propagation
+        return {"success": False, "error": str(e)}
+
+
 def arm_sandbox_executor(holder):
     """Block-7 arming: attach the governed v5 sandbox executor to `holder`.
 
@@ -275,6 +305,10 @@ class CognitiveIntegrationSystem:
         #    reasoning. Calling sites route through it in a later,
         #    separately gated step.
         self.sandbox_executor = arm_sandbox_executor(self)
+
+    def execute_operation(self, command: str, op_type: str = "shell") -> dict:
+        """The governed execution funnel (see module-level execute_operation)."""
+        return execute_operation(self, command, op_type)
 
     def _install_slstm_state_persistence(self) -> None:
         """Persistent sLSTM hidden-state capture, seeding, and restore.

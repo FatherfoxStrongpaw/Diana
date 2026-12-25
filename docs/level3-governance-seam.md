@@ -95,10 +95,15 @@ CIS `integration/cognitive_integration.py`:
 
 ## Not done yet (deliberately)
 
-1. **Step 2 — call-site routing:** her runtime does not yet send real
-   operations to the executor; the gate is armed on a post with no traffic.
-   Separately gated: sandbox-first doctrine requires proving safe behavior
-   before live-path changes.
+1. **Step 2 — DONE 2026-12-25, with a survey finding.** Her core tree has NO
+   shell-out call sites (only torch `model.eval()`), so there was nothing to
+   retrofit. Instead the ONE mandatory funnel now exists:
+   `CognitiveIntegrationSystem.execute_operation()` (module-level
+   `execute_operation`). Sandbox armed → delegate (veto inside); unarmed →
+   REFUSE fail-closed (sandbox-first doctrine: no sandbox = no execution).
+   Verdict passes through unedited; funnel never raises. Tests 4/4 (RED
+   first); live CIS probe: funnel veto under enforce, clean handling gate-off.
+   Future consumers (v5.1 self-coding, bus-driven ops) MUST use this funnel.
 2. **Enforce flip:** default posture is gate-off; `DIANA_GOVERNANCE_ENFORCE=1`
    in her boot environment is lee's key.
 3. **Portability:** resolved 2026-12-25. Blocks 6/7 resolve the transplant
