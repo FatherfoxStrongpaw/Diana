@@ -271,6 +271,33 @@ class MetacognitionMixin:
                     results['creativity_scores'].extend(scores)
                     dream_count += 1
 
+                    # Transplant 1c (2026-12-22, root-cause ledger fix):
+                    # the creativity engine run bypasses
+                    # execute_reasoning_task, so without this record every
+                    # dream generation was invisible to the outcome ledger
+                    # (10+ engine runs per cycle, 0 rows). Gated on the
+                    # ledger being installed — fail-open, never breaks the
+                    # dream (same discipline as the shim).
+                    _ledger = getattr(self.integration, 'outcome_ledger', None)
+                    if _ledger is not None:
+                        try:
+                            from datetime import datetime as _dt
+                            from governance.outcome_ledger import (
+                                OutcomeRecord as _OR)
+                            _ledger.record(_OR(
+                                task_id=f"t_dream_{_time.time():.0f}",
+                                engine='creativity',
+                                task_type='dream_generation',
+                                operation='creative_generation',
+                                timestamp=_time.time(),
+                                success=True,
+                                quality=float(max(scores)),
+                                params={'sources': [k1, k2],
+                                        'blend_weight': blend_weight},
+                                provenance='dream'))
+                        except Exception:
+                            pass  # ledger must never break the dream
+
                     # If a dream is creative enough, store it as an insight
                     max_score = max(scores)
                     if max_score > 0.3:  # threshold for memorable dreams
