@@ -101,6 +101,10 @@ CIS `integration/cognitive_integration.py`:
    before live-path changes.
 2. **Enforce flip:** default posture is gate-off; `DIANA_GOVERNANCE_ENFORCE=1`
    in her boot environment is lee's key.
-3. **Portability note:** block 6/7 reference the transplant dir by absolute
-   sanctuary path (established convention). A relative-path fallback for
-   foreign clones is future work and must be bare-clone gated.
+3. **Portability:** resolved 2026-12-25. Blocks 6/7 resolve the transplant
+   dir via `transplant_dir()`: `DIANA_TRANSPLANT_DIR` env override >
+   repo-relative `transplant/` > legacy absolute sanctuary path.
+   **Bare-clone gate passed:** fresh `git clone` of this repo, suites run
+   from the clone (86/86), live CIS boot inside the clone — organs imported
+   from the clone's own `transplant/`, shared validator, live veto fired,
+   zero sanctuary paths involved. The repo boots governance out of the box.
