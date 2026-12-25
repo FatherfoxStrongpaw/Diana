@@ -109,7 +109,10 @@ def test_ledger_absent_dream_unaffected(tmp_path, monkeypatch):
 
 def test_shim_double_install_is_noop(tmp_path):
     """Second install() must not double-wrap (double-record)."""
-    gov = "/home/lee/.hermes-playground/projects/diana_v3_src/governance"
+    # repo-relative: the guarded governance copy ships in THIS tree at
+    # governance/ledger_shim.py — never the stale staging copy in transplant/
+    # (pre-guard sha a5a4c5dc; staging re-synced from canonical 2026-12-25).
+    gov = str(Path(__file__).resolve().parent.parent / "governance")
     if gov not in sys.path:
         sys.path.insert(0, gov)
     from ledger_shim import install as shim_install

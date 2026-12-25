@@ -32,6 +32,11 @@ def _quality_from_result(engine: str, result: Any) -> float:
 
 def install(system, ledger_path: str) -> OutcomeLedger:
     """Attach a shadow ledger to a live CognitiveIntegrationSystem instance."""
+    # Double-install guard (2026-12-22): re-installing on an already
+    # wrapped system double-wraps execute_reasoning_task → every engine
+    # run recorded twice (poisoned reliability data). No-op instead.
+    if getattr(system, '_ledger_installed', False):
+        return system._outcome_ledger
     ledger = OutcomeLedger(ledger_path, shadow=True)
     orig_execute = system.execute_reasoning_task
 
@@ -73,4 +78,6 @@ def install(system, ledger_path: str) -> OutcomeLedger:
 
     system.execute_reasoning_task = execute_reasoning_task_ledgered
     system.outcome_ledger = ledger
+    system._ledger_installed = True
+    system._outcome_ledger = ledger
     return ledger
