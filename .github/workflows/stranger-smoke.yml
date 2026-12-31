@@ -23,9 +23,6 @@ jobs:
       - name: surface failures as annotations
         if: failure()
         run: |
-          grep -E "^(FAIL |== AUTOPSY|python:|FAILED|ERROR|E   )" smoke.log | head -60 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
-          sed -n '/-- pytest tail --/,/-- adapter tail/p;/-- adapter tail --/,/-- pip list/p' smoke.log | head -50 | while IFS= read -r line; do
-            echo "::error::$line"
+          tail -n 80 smoke.log | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error::$line"
           done
