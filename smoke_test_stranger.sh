@@ -60,6 +60,7 @@ echo "Estimate pi by simulation" | timeout 180 "$PY" diana_cli.py >/dev/null 2>&
 check "CLI: one-shot boots and answers" $?
 
 "$PY" - <<'EOF' > "$WORK/adapter.out" 2>&1
+import os
 import sys
 sys.path.insert(0, 'foxcore/adapters')
 sys.path.insert(0, 'cognitive_architecture')
