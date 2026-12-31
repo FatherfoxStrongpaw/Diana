@@ -1,83 +1,25 @@
+"""Re-export shim — CANONICAL source lives in ../transplant/ledger_shim.py.
+
+Twin-canonicalization (carl + kitfox stranger deep-dives 2026-12-31,
+sentinel tasking #6282): governance/ and transplant/ carried copies of this
+module — drifted (outcome_ledger, 53 lines) or byte-identical but
+divergence-waiting. Different runtime lanes insert both directories on
+sys.path, so the bare-name import race decided which copy you got.
+
+This shim is import-order-PROOF: whatever way we are loaded (bare name via
+sys.path, or as governance.ledger_shim), we execute the canonical transplant
+source INTO THIS MODULE'S OWN NAMESPACE. One source of truth, one module
+instance, no circular import, no duplicate state. Edit transplant/ only.
 """
-Transplant 1 wiring shim — additive, config-flag gated.
+import os as _os
 
-Wraps CognitiveIntegrationSystem.execute_reasoning_task so every engine run
-also appends to the OutcomeLedger. The original method is NOT modified and
-NOT replaced — the wrapper calls it and logs what it returns. Routing is
-untouched (shadow mode): the CIS LearningAccumulator keeps its own path.
+_CANON = _os.path.join(
+    _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+    "transplant", "ledger_shim.py")
+if not _os.path.isfile(_CANON):  # pragma: no cover — repo layout broken
+    raise ImportError(
+        f"{__name__}: canonical twin missing at {_CANON} — "
+        "this shim intentionally refuses to carry its own copy.")
 
-Activation: env DIANA_LEDGER=1. Without the flag this module changes nothing.
-"""
-
-import os
-import json
-import time
-import uuid
-from typing import Any, Dict
-
-from outcome_ledger import OutcomeLedger, OutcomeRecord
-
-
-def _quality_from_result(engine: str, result: Any) -> float:
-    """Engine-appropriate quality in [0,1]. Conservative: unknown -> 0.5 neutral."""
-    if isinstance(result, dict):
-        for k in ('quality', 'score', 'certainty', 'confidence'):
-            if k in result:
-                try:
-                    return max(0.0, min(1.0, float(result[k])))
-                except (TypeError, ValueError):
-                    pass
-    return 0.5
-
-
-def install(system, ledger_path: str) -> OutcomeLedger:
-    """Attach a shadow ledger to a live CognitiveIntegrationSystem instance."""
-    # Double-install guard (2026-12-22): re-installing on an already
-    # wrapped system double-wraps execute_reasoning_task → every engine
-    # run recorded twice (poisoned reliability data). No-op instead.
-    if getattr(system, '_ledger_installed', False):
-        return system._outcome_ledger
-    ledger = OutcomeLedger(ledger_path, shadow=True)
-    orig_execute = system.execute_reasoning_task
-
-    def execute_reasoning_task_ledgered(module: str, task: str, input_data: Dict,
-                                        params: Dict = None) -> Dict:
-        t0 = time.time()
-        result = orig_execute(module, task, input_data, params)
-        try:
-            success = bool(result.get('success'))
-            ale, epi = OutcomeLedger.uncertainty_from_engine(
-                module, result.get('result') if success else None)
-            rec = OutcomeRecord(
-                task_id=f"t_{uuid.uuid4().hex[:10]}",
-                engine=module,
-                task_type=task,
-                operation=task,
-                timestamp=time.time(),
-                success=success,
-                quality=_quality_from_result(module, result.get('result')) if success
-                        else 0.0,
-                params=params or {},
-                aleatoric=ale,
-                epistemic=epi,
-                provenance='engine-run',
-                memory_key=result.get('memory_key'),
-                notes=f"wall={time.time()-t0:.4f}s",
-            )
-            ledger.record(rec)
-        except Exception as e:  # ledger must never break reasoning
-            try:
-                ledger.record(OutcomeRecord(
-                    task_id=f"t_{uuid.uuid4().hex[:10]}", engine=module,
-                    task_type=task, operation=task, timestamp=time.time(),
-                    success=False, quality=0.0,
-                    notes=f"ledger-error: {e}"))
-            except Exception:
-                pass
-        return result
-
-    system.execute_reasoning_task = execute_reasoning_task_ledgered
-    system.outcome_ledger = ledger
-    system._ledger_installed = True
-    system._outcome_ledger = ledger
-    return ledger
+with open(_CANON, "r", encoding="utf-8") as _f:
+    exec(compile(_f.read(), _CANON, "exec"), globals())

@@ -11,18 +11,19 @@ system:
   description: "Cognitive architecture from first principles"
   
 hardware_optimization:
-  cpu: "AMD Ryzen 9 9900X"
-  gpu: "Triple GPU Setup"
-  gpu_details:
-    gpu_0: "RTX 5060 Ti 16GB"
-    gpu_1: "RTX 5060 Ti 16GB"
-    gpu_2: "RTX 4060 Ti 16GB"
-  vram: 49152  # 48GB total VRAM in MB
+  # Privacy redaction (kit's stranger deep-dive 2026-12-31): the dev box's
+  # exact CPU/GPU/SSD models were publishing the operator's hardware
+  # fingerprint in a public repo. The verbatim 2025-11-12 hardware block
+  # lives in this file's git history (earliest-version rule honored there);
+  # the live file keeps only the capability classes the config actually used.
+  cpu: "high-core-count x86_64"
+  gpu: "multi-GPU CUDA setup"
+  vram: 49152  # 48GB total VRAM in MB (class target, not a device list)
   ram: 65536   # 64GB in MB
   storage:
-    primary: "Predator M.2 SSD 2TB GM7000 NVMe"
-    secondary: "Kingston FURY Renegade 4TB NVMe"
-    backup: "TEAMGROUP T-Force Vulcan 2TB SATA SSD"
+    primary: "NVMe SSD"
+    secondary: "NVMe SSD"
+    backup: "SATA SSD"
 
 memory_system:
   architecture: "xLSTM"

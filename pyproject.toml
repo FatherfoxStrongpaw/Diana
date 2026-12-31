@@ -18,6 +18,10 @@ dependencies = [
     "xlstm",
     "pyro-ppl",
     "pyyaml",
+    # pytest (kit's stranger deep-dive 2026-12-31): the suite is the
+    # repo's contract; a plain `pip install -e .` stranger should get it
+    # without knowing to ask for the dev extra.
+    "pytest",
 ]
 
 [project.optional-dependencies]

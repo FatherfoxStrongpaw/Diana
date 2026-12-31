@@ -7,8 +7,16 @@ Dynamic fallback to CPU when VRAM is occupied by LM Studio models
 
 import torch
 import torch.nn as nn
-import psutil
 import time
+# psutil is optional (sentinel tasking #6282): this manager is an orphaned
+# hardware-tooling module with no production callers; declaring psutil as a
+# hard dep would tax every stranger install for a feature they don't reach.
+# Lazy import: _list_lmstudio_processes degrades honestly without it.
+try:
+    import psutil
+    _HAVE_PSUTIL = True
+except ImportError:
+    _HAVE_PSUTIL = False
 from typing import Dict, List, Optional, Tuple
 from dataclasses import dataclass
 import logging
@@ -74,6 +82,9 @@ class IntelligentGPUManager:
         
         # Check for processes that might be using GPU
         gpu_processes = []
+        if not _HAVE_PSUTIL:
+            self.logger.info("psutil not installed — process detection degraded, VRAM math unaffected")
+            return gpu_processes
         try:
             # Look for common LM Studio / model processes
             for proc in psutil.process_iter(['pid', 'name', 'memory_info']):

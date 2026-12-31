@@ -471,7 +471,11 @@ class CognitiveIntegrationSystem:
         # in-memory recompute: hash what landed on disk, then re-dump to a
         # second buffer and compare the two dumps. If the heap was scribbled
         # between the two dumps, they differ.
-        with open(tmp_path, 'w') as f:
+        # newline='\n' (kit's stranger deep-dive, 2026-12-31): Windows text
+        # mode translates \n to \r\n, so the disk hash diverged from the
+        # memory-side LF dump EVERY save — the canary quarantined its own
+        # good writes. Pin LF on every platform; POSIX unaffected.
+        with open(tmp_path, 'w', newline='\n') as f:
             json.dump(self.index, f, indent=2)
             f.flush()
             os.fsync(f.fileno())
@@ -649,7 +653,16 @@ class CognitiveIntegrationSystem:
                 res = engine.evaluate(inputs=input_data.get('inputs', {}), rules=input_data.get('rules', []))
             elif module == 'monte_carlo':
                 if task == 'pi': res = engine.estimate_pi(**params)
-                else: res = engine.simulate_normal_distribution(**params)
+                elif task == 'normal': res = engine.simulate_normal_distribution(**params)
+                elif task == 'var': res = engine.value_at_risk(**params)
+                elif task == 'integration': res = engine.numerical_integration(**params)
+                else:
+                    # No silent canned fallback (kit's stranger deep-dive
+                    # 2026-12-31): any unrecognized subtask used to run a
+                    # canned normal-distribution demo. Unknown = honest error.
+                    raise ValueError(
+                        f"monte_carlo has no subtask '{task}' — "
+                        "supported: pi, normal, var, integration")
             else:
                 raise ValueError("Unsupported module")
 

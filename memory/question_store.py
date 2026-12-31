@@ -21,13 +21,28 @@ This module is transport-agnostic: the caller injects post_fn(body)->bool.
 No bus, no subscriber imports — the orchestrator's sleep cycle or any host
 wires it to whatever transport it has.
 """
-import fcntl
 import hashlib
 import json
 import os
 import time
 from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional
+
+# Windows portability (carl's stranger deep-dive, 2026-12-31): fcntl is
+# POSIX-only; an unconditional import aborted pytest collection on Windows
+# (whole suite dead on arrival). On Windows, msvcrt.locking provides the
+# same exclusive lock. Neither available -> no-op lock with a warning:
+# single-process use stays correct; concurrent writers must not rely on it.
+import sys as _sys
+if _sys.platform == "win32":
+    import msvcrt as _msvcrt
+    HAVE_FLOCK = True
+else:
+    try:
+        import fcntl as _fcntl
+        HAVE_FLOCK = True
+    except ImportError:  # non-POSIX, non-Windows
+        HAVE_FLOCK = False
 
 REOPEN_EPSILON = 0.01        # confidences must move more than this to reopen
 OUTSTANDING_MAX_AGE_DAYS = 10  # unanswered asks retire to timed_out
@@ -68,11 +83,23 @@ class _store_lock:
 
     def __enter__(self):
         self._f = open(self._path, "a")
-        fcntl.flock(self._f, fcntl.LOCK_EX)
+        if not HAVE_FLOCK:
+            return self  # no-op: single-process callers stay correct
+        if _sys.platform == "win32":
+            _msvcrt.locking(self._f.fileno(), _msvcrt.LK_LOCK, 1)
+        else:
+            _fcntl.flock(self._f, _fcntl.LOCK_EX)
         return self
 
     def __exit__(self, *exc):
-        fcntl.flock(self._f, fcntl.LOCK_UN)
+        if HAVE_FLOCK:
+            if _sys.platform == "win32":
+                try:
+                    _msvcrt.locking(self._f.fileno(), _msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass  # lock already released by close
+            else:
+                _fcntl.flock(self._f, _fcntl.LOCK_UN)
         self._f.close()
         return False
 

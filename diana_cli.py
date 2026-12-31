@@ -120,7 +120,22 @@ def main() -> int:
             _print_stats(orchestrator)
             continue
 
-        result = orchestrator.process_task(text, {}, task_type="response")
+        # Task-type sniffing (kit's stranger deep-dive 2026-12-31): the CLI
+        # used to hardcode task_type="response" for everything, which the
+        # untrained router could only answer with a canned pi estimation.
+        # Cheap keyword map: when it matches, the route is honest; when it
+        # doesn't, the orchestrator now refuses honestly (no_engine_path)
+        # instead of demoing.
+        lowered = text.lower()
+        if any(w in lowered for w in ("estimate", "simulation", "simulate")):
+            sniffed_type = "estimation"
+        elif any(w in lowered for w in ("predict", "forecast", "distribution")):
+            sniffed_type = "prediction"
+        elif any(w in lowered for w in ("decide", "risk", "value at risk", "var")):
+            sniffed_type = "decision"
+        else:
+            sniffed_type = "classification"
+        result = orchestrator.process_task(text, {}, task_type=sniffed_type)
         print(_format_result(result))
         if one_shot and not sys.stdin.readline():
             return 0

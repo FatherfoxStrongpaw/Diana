@@ -138,9 +138,24 @@ class TaskClassifier:
         gap_frac = (ranked[0][1] - second) / max(ranked[0][1], 0.1)
         confidence = 0.5 + 0.5 * gap_frac
 
+        # Task-type honesty floor (kit's stranger deep-dive 2026-12-31):
+        # when NO engine lists this task_type as a strength, the selection
+        # is an untrained guess driven only by generic bonuses — it must
+        # never present itself as confident. Cap at 0.5 and say so.
+        any_strength_match = any(
+            task_profile.task_type in caps['strengths']
+            for caps in self.ENGINE_CAPABILITIES.values())
+        if not any_strength_match:
+            confidence = min(confidence, 0.5)
+            rationale = (
+                f"No engine lists task_type '{task_profile.task_type}' as a "
+                f"strength — untrained router guess, score {confidence:.2f}")
+        else:
+            rationale = f"Scored {confidence:.2f} for {task_profile.task_type}"
+
         return EngineSelection(
             primary_engine=primary,
-            rationale=f"Scored {confidence:.2f} for {task_profile.task_type}",
+            rationale=rationale,
             confidence=min(confidence, 1.0),
             fallback_engines=[e[0] for e in ranked[1:]]
         )
@@ -429,10 +444,24 @@ class CognitiveOrchestrator(MetacognitionMixin):
         # Merge any param overrides from adaptation
         final_params = {**params, **adapted_selection.params_override}
 
-        # Map high-level task type to engine-specific sub-task names
+        # Map high-level task type to engine-specific sub-task names.
+        # None = no honest engine path for this task type — refuse instead
+        # of running an unrelated canned demo with inflated quality.
         sub_task = self._resolve_subtask(
             adapted_selection.primary_engine, task_type, params=final_params
         )
+        if sub_task is None:
+            return {
+                'success': False,
+                'error': 'no_engine_path',
+                'message': (
+                    f"No engine path is trained for task_type '{task_type}' "
+                    f"on engine '{adapted_selection.primary_engine}'. "
+                    "Pass explicit params (e.g. mc_task) for a supported "
+                    "subtask, or extend _resolve_subtask with a mapping. "
+                    "Refusing to answer with an unrelated canned result."),
+                'orchestration': {'engine_selected': adapted_selection.primary_engine},
+            }
 
         # Governance preflight: hooks (a) adversarial/trust + (b) fail_safe gate
         governance_meta = self._run_governance_preflight(task_description, final_params, task_type)
@@ -504,13 +533,19 @@ class CognitiveOrchestrator(MetacognitionMixin):
             mc_subtask = params.get('mc_task')
             if mc_subtask in ('pi', 'normal', 'var', 'integration'):
                 return mc_subtask
-            # Default mapping by task type
+            # Default mapping by task type. NO silent 'pi' fallback (kit's
+            # stranger deep-dive 2026-12-31): the old get(task_type, 'pi')
+            # sent every unmapped task — 'response', small talk, anything —
+            # to a canned pi estimation presented with 0.99 quality. An
+            # unmapped task type is an honest refusal, not a demo.
             mc_defaults = {
                 'estimation': 'pi',
                 'prediction': 'normal',
                 'decision': 'var',
             }
-            return mc_defaults.get(task_type, 'pi')
+            if task_type not in mc_defaults:
+                return None  # caller refuses honestly (see process_task)
+            return mc_defaults[task_type]
 
         # Bayesian: uses 'inference' for classification/prediction/decision
         if engine == 'bayesian':
