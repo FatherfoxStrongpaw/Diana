@@ -12,7 +12,9 @@ import os
 import tempfile
 from unittest.mock import MagicMock
 
-sys.path.append("/home/lee/.hermes-playground/projects/diana_v3_src")
+# Import the in-repo package (installed by `pip install -e .`). The old
+# sys.path.append to the lee-home dev-tree pointed at a diverged copy and,
+# with conftest's path guard, skipped these tests in CI (12-31 fix).
 from foxcore.adapters.diana_adapter import DianaAdapter  # noqa: E402
 
 

@@ -16,8 +16,12 @@ import pytest
 _SRC_TREE = Path("/home/lee/.hermes-playground/projects/diana_v3_src")
 _LOCAL_ONLY = {
     # test module -> paths that must exist for the test to be meaningful
-    "test_diana_adapter.py": [_SRC_TREE / "config" / "diana_manifest.yaml"],
-    "test_diana_adapter_v2_contract.py": [_SRC_TREE / "config" / "diana_manifest.yaml"],
+    "test_diana_adapter.py": [],        # 12-31: adapter tests are self-contained
+    "test_diana_adapter_v2_contract.py": [],  # (mock orchestrator, manifest absent -> fail-safe);
+                                        # they import the IN-REPO foxcore package, so they now
+                                        # run in CI/fresh clones — the old dev-tree path guard
+                                        # silently skipped 14 contract tests there (carl #6290,
+                                        # fixed in the 12-31 adapter-contract commit).
     "test_quarantine_fusion.py": [Path("/home/lee/.hermes-playground/scripts")],
     "test_ledger_commits.py": [Path("/home/lee/.hermes-playground/identity/ledger_write.py")],
     "test_checkpoint_load.py": [_SRC_TREE, Path("/home/lee/.diana_v3"),

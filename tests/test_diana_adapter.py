@@ -7,8 +7,10 @@ from unittest.mock import MagicMock
 import sys
 import os
 
-# Add project root to path
-sys.path.append("/home/lee/.hermes-playground/projects/diana_v3_src")
+# Import the in-repo package (installed by `pip install -e .`, see pyproject).
+# The old hardcoded sys.path.append to the lee-home dev-tree pointed at a
+# DIVERGED copy and, with conftest's path guard, is why these 14 adapter-
+# contract tests silently skipped in CI (kit+carl stranger-check 12-31).
 from foxcore.adapters.diana_adapter import DianaAdapter
 
 class TestDianaAdapter(unittest.TestCase):

@@ -101,6 +101,10 @@ generated artifacts — regenerate with the provided scripts, don't expect them 
 ## Status
 
 - Test suite: 155 passed, 0 failed, 28 skipped (Windows py3.14, live-verified; 155 passed on Linux fresh venv)
+- CI/fresh-clone condition (dev-tree absent, simulated 12-31): 154 passed, 1 skipped — the skip is
+  test_checkpoint_load.py, which legitimately needs real machine-local dream checkpoints.
+  The 14 adapter-contract tests now RUN in CI: they import the in-repo `foxcore` package
+  instead of a hardcoded lee-home dev-tree path (kit + carl stranger-check catch).
 - Suite history: 14/14 v3 core · 130/130 fusion · 155/155 stranger-sweep era
 - No Rust in this repo. The historical "53/53 Rust bridge" line was FoxCore's rust-core suite
   (sanctuary foxcore_source/CHECKPOINT.md) that leaked into this README at the original
