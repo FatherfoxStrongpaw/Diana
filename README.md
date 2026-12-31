@@ -100,8 +100,11 @@ generated artifacts — regenerate with the provided scripts, don't expect them 
 
 ## Status
 
-- Test suite: 107 passed, 10 skipped
-- Suite history: 14/14 v3 core · 130/130 fusion · 53/53 Rust bridge
+- Test suite: 155 passed, 0 failed, 28 skipped (Windows py3.14, live-verified; 155 passed on Linux fresh venv)
+- Suite history: 14/14 v3 core · 130/130 fusion · 155/155 stranger-sweep era
+- No Rust in this repo. The historical "53/53 Rust bridge" line was FoxCore's rust-core suite
+  (sanctuary foxcore_source/CHECKPOINT.md) that leaked into this README at the original
+  import commit — phantom claim, removed 2026-12-31 (kit + carl stranger-check catch).
 - Phase 6 (voice corpus, v4 bits) pending — see `docs/`
 
 ## License
