@@ -69,7 +69,8 @@ from orchestrator import CognitiveOrchestrator
 orch = CognitiveOrchestrator()
 a = DianaAdapter(orch)
 assert len(a.allowed_actions) > 0, "manifest did not load"
-assert '/home/' not in a.manifest_path, "hardcoded home path leaked"
+assert '/home/lee' not in a.manifest_path, "sanctuary dev-tree path leaked"
+assert a.manifest_path.startswith(os.path.abspath('.')), "manifest not repo-relative"
 EOF
 check "adapter: boots usable from in-repo manifest" $?
 
