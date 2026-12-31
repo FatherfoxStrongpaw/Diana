@@ -25,7 +25,10 @@ autopsy() {
   echo "== AUTOPSY =="
   [ -n "${PY:-}" ] && echo "python: $($PY --version 2>&1)"
   [ -n "${PYOUT:-}" ] && [ -f "$PYOUT" ] && { echo "-- pytest tail --"; tail -30 "$PYOUT"; }
-  [ -n "${WORK:-}" ] && [ -f "$WORK/adapter.out" ] && { echo "-- adapter tail --"; tail -15 "$WORK/adapter.out"; }
+  if [ -n "${WORK:-}" ] && [ -f "$WORK/adapter.out" ]; then
+    echo "-- adapter errors --"
+    grep -E "Error|assert|Traceback|raise " "$WORK/adapter.out" | tail -8
+  fi
   [ -n "${PIP:-}" ] && { echo "-- pip list (top) --"; "$PIP" list 2>/dev/null | head -15; }
   return 0
 }

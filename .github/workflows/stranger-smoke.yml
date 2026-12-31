@@ -27,7 +27,7 @@ jobs:
           # decisive lines: FAIL checks + the failing check's traceback.
           {
             grep "^FAIL" smoke.log | head -3
-            awk '/-- adapter tail --/{f=1} f' smoke.log | head -6
+            awk '/-- adapter errors --/{f=1} f' smoke.log | head -9
             grep -E "^E   |^FAILED" smoke.log | head -3
           } | while IFS= read -r line; do
             [ -n "$line" ] && echo "::error::$line"
