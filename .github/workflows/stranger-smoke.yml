@@ -1,0 +1,17 @@
+# The stranger's first five minutes, enforced on every push.
+# Runs smoke_test_stranger.sh: fresh clone + clean venv + install order +
+# full suite + CLI + adapter + standalone ledger. Exit 0 or the push is red.
+name: stranger-smoke
+on: [push, pull_request]
+jobs:
+  stranger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: stranger smoke
+        run: bash smoke_test_stranger.sh
+        env:
+          SMOKE_WORKDIR: ${{ runner.temp }}/diana_stranger

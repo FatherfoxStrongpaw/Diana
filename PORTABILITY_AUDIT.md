@@ -242,3 +242,28 @@ VERDICT: structural defects fixed deterministically; second-best-engine
 DISCOVERY SPEED is an exploration-budget POLICY DIAL (eps/floor/margin), not
 a defect. Upstream recommendation if asked: the fix set is sound; tune
 epsilon for faster discovery if the family wants it.
+
+## RE-INFECTION SWEEP (2026-12-31, FoxCore) — commit be2982e
+The disease came back through the front door: 3 post-audit commits added
+absolute /home/lee paths into runtime code and tests. The stranger smoke
+COULD NOT see two of them, because on lee's box the tests shadow-imported
+the dev trees — passing for the wrong reason (the exact audit item-5
+disease, reintroduced).
+- [x] execute_operation (cognitive_integration.py) now calls transplant_dir()
+      instead of the raw hardcoded sanctuary path — the resolver it was
+      written to bypass.
+- [x] governance/introspection.py: DIANA_SRC defaults to repo root,
+      FOXCORE_COG defaults to EMPTY (identity module honestly unavailable ->
+      clean per-section error in snapshot(), which never raises); both
+      env-overridable. In-repo governance/episodic_memory_v5.py +
+      outcome_ledger.py now serve instead of the dev-tree ghosts.
+- [x] tests/test_dream_ledger_coverage.py + transplant/test_self_governance_v5.py:
+      dev-tree sys.path inserts replaced with repo-relative / env-overridable
+      resolution. No more shadow imports on the author's own box.
+- [x] Verified in the STRANGER's venv (the only honest place to run it):
+      affected tests 15/15, full suite 155 passed / 0 failed,
+      smoke_test_stranger.sh 10/10.
+- [x] .github/workflows/stranger-smoke.yml added — the stranger test now
+      runs on every push/PR, so the next re-infection shows up as a red X
+      instead of a quiet rot. (Local commit; origin untouched.)
+Status: origin ahead 6, never pushed — push remains lee's call.
