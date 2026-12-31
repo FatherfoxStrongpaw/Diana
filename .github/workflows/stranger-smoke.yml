@@ -1,6 +1,9 @@
 # The stranger's first five minutes, enforced on every push.
 # Runs smoke_test_stranger.sh: fresh clone + clean venv + install order +
 # full suite + CLI + adapter + standalone ledger. Exit 0 or the push is red.
+# On failure, the smoke's FAIL/AUTOPSY lines are re-emitted as ::error::
+# annotations so they're readable via the public API without repo-admin
+# log access (learned 12-31: four undiagnosable red runs before this).
 name: stranger-smoke
 on: [push, pull_request]
 jobs:
@@ -12,6 +15,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: stranger smoke
-        run: bash smoke_test_stranger.sh
+        run: |
+          bash smoke_test_stranger.sh 2>&1 | tee smoke.log
+          exit ${PIPESTATUS[0]}
         env:
           SMOKE_WORKDIR: ${{ runner.temp }}/diana_stranger
+      - name: surface failures as annotations
+        if: failure()
+        run: |
+          grep -E "^(FAIL |== AUTOPSY|python:|-- |PASS  [0-9])" smoke.log | head -60 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
