@@ -15,7 +15,18 @@ PYBIN="${PYTHON_BIN:-python3}"
 pass=0; fail=0
 check() {
   if [ "$2" -eq 0 ]; then echo "PASS  $1"; pass=$((pass+1))
-  else echo "FAIL  $1"; fail=$((fail+1)); fi
+  else echo "FAIL  $1"; fail=$((fail+1)); AUTOPSY=1; fi
+}
+# On the first failure, print an autopsy so a red CI run is diagnosable
+# from the log alone (learned 12-31: a guard that fails silently on a
+# stranger's runner is undiagnosable without repo-admin log access).
+autopsy() {
+  [ "${AUTOPSY:-0}" -eq 1 ] || return 0
+  echo "== AUTOPSY =="
+  [ -n "${PY:-}" ] && echo "python: $($PY --version 2>&1)"
+  [ -n "${PYOUT:-}" ] && [ -f "$PYOUT" ] && { echo "-- pytest tail --"; tail -30 "$PYOUT"; }
+  [ -n "${PIP:-}" ] && { echo "-- pip list (top) --"; "$PIP" list 2>/dev/null | head -15; }
+  return 0
 }
 
 echo "== stranger sim: clone -> $WORK"
@@ -67,4 +78,5 @@ EOF
 check "ledger: standalone fallback commit (no family writer)" $?
 
 echo "== summary: $pass passed, $fail failed"
+autopsy
 [ "$fail" -eq 0 ]
