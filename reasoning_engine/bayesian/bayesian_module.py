@@ -164,14 +164,22 @@ class BayesianReasoningModule:
         # Final loss as a quality indicator
         final_loss = float(losses[-1]) if losses else 0.0
 
+        # RFC 8259 hygiene (kit's second sweep 2026-12-31, finding 2):
+        # NaN is not a valid JSON token — jq/browsers/other langs choke on
+        # Diana's answer even though Python tolerates it. Non-finite values
+        # are emitted as null instead.
+        def _finite(value):
+            value = float(value)
+            return value if np.isfinite(value) else None
+
         result = {
             "result": "bayesian_inference",
-            "confidence": confidence,
-            "uncertainty": uncertainty,
-            "posterior_mean": alpha_loc.cpu().numpy().tolist(),
-            "posterior_std": alpha_scale.cpu().numpy().tolist(),
-            "posterior_precision": posterior_precision,
-            "final_loss": final_loss,
+            "confidence": _finite(confidence),
+            "uncertainty": _finite(uncertainty),
+            "posterior_mean": [_finite(v) for v in alpha_loc.cpu().numpy().ravel()],
+            "posterior_std": [_finite(v) for v in alpha_scale.cpu().numpy().ravel()],
+            "posterior_precision": _finite(posterior_precision),
+            "final_loss": _finite(final_loss),
             "num_steps": num_steps,
             "num_observations": int(data_arr.shape[0]),
             "num_features": int(data_arr.shape[1]),

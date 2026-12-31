@@ -18,6 +18,7 @@ REPL commands:
 """
 import argparse
 import json
+import math
 import sys
 
 from cognitive_architecture.orchestrator import CognitiveOrchestrator
@@ -41,6 +42,18 @@ Anything else is sent to Diana as a task through the cognitive pipeline.
 """
 
 
+def _json_safe(obj):
+    """RFC 8259: NaN/Inf are not valid JSON tokens (kit's second sweep
+    2026-12-31, finding 2). Sanitize before they reach the stranger."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    return obj
+
+
 def _format_result(result: dict) -> str:
     """Human-readable rendering of a process_task result."""
     if result.get("success") is False and result.get("error"):
@@ -48,7 +61,7 @@ def _format_result(result: dict) -> str:
 
     body = result.get("result", result.get("message", ""))
     if not isinstance(body, str):
-        body = json.dumps(body, indent=2, default=str)
+        body = json.dumps(_json_safe(body), indent=2, default=str)
     lines = [body or "(empty response)"]
 
     orch = result.get("orchestration") or {}

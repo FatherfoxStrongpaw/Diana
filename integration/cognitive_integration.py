@@ -646,7 +646,21 @@ class CognitiveIntegrationSystem:
         try:
             engine = self.modules[module]
             if module == 'bayesian':
-                res = engine.perform_inference(data=input_data.get('data', []), prior=input_data.get('prior'))
+                bayes_data = input_data.get('data', [])
+                # Empty input = nothing to infer from (kit's second sweep
+                # 2026-12-31, finding 1): an SVI run on a (1, 0) tensor used
+                # to "succeed" with confidence ~0.50 and a NaN uncertainty —
+                # a confident-looking number for an unroutable question
+                # instead of an honest refusal. Same policy as the
+                # monte_carlo no-fallback rule below.
+                if bayes_data is None or \
+                        (isinstance(bayes_data, (list, tuple, dict, str)) and len(bayes_data) == 0) or \
+                        (hasattr(bayes_data, 'size') and bayes_data.size == 0):
+                    raise ValueError(
+                        "bayesian inference has no observations to infer "
+                        "from — refusing to return a confident-looking "
+                        "result on empty input")
+                res = engine.perform_inference(data=bayes_data, prior=input_data.get('prior'))
             elif module == 'genetic':
                 res = engine.optimize_compat(fitness_function=input_data.get('fitness_function'), **params)
             elif module == 'fuzzy':
