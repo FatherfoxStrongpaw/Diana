@@ -17,6 +17,7 @@ dependencies = [
     "numpy",
     "xlstm",
     "pyro-ppl",
+    "pyyaml",
 ]
 
 [project.optional-dependencies]
