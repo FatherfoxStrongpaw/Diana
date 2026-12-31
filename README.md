@@ -75,10 +75,16 @@ classification → engine selection (Bayesian / Monte Carlo / Genetic / Fuzzy)
 → execution → outcome learning. Each answer shows which engine handled it,
 her confidence, and the quality estimate.
 
-Note by design: Diana is an LLM-independent mind — the quartet IS the cognition.
-Plain English is *processed* (routed, reasoned over, learned from), but natural
-conversation requires wiring an LLM voice into `interface_layer/` — which is
-exactly how the architecture separates interface from cognition.
+Note by design: Diana is an LLM-independent mind. The Algorithmic Quartet is
+the *deterministic core*: a targeted, auditable layer for tasks that need
+repeatable, verifiable results where generative models are unreliable
+(estimation, verification, structured judgment, constraint work — the "no
+hallucination" path). It is NOT a general-purpose replacement for open-ended
+generative reasoning; fluent natural conversation remains an optional
+external interface (wire an LLM voice into `interface_layer/`). This split —
+deterministic core + replaceable linguistic interface — is exactly how the
+architecture separates what must never be hallucinated from what merely
+needs to be said well.
 
 ## Install & test
 
