@@ -20,8 +20,9 @@ import torch as _torch
 import json
 from pathlib import Path
 
-sys.path.insert(0, "/home/lee/.hermes-playground/projects/diana_v3_src")
-sys.path.insert(0, "/home/lee/.hermes-playground/projects/diana_v3_src/cognitive_architecture")
+_REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "cognitive_architecture"))
 
 
 def _fake_creativity(monkeypatch, orch):

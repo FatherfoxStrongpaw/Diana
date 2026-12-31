@@ -11,9 +11,12 @@ import os
 import sys
 from pathlib import Path
 
-GOV = "/home/lee/.hermes-playground/diana_v5_transplant/self_governance_v5"
-if GOV not in sys.path:
-    sys.path.insert(0, "/home/lee/.hermes-playground/diana_v5_transplant")
+transplant_dir = os.environ.get(
+    "DIANA_TRANSPLANT_DIR",
+    os.path.abspath(os.path.dirname(__file__)))
+GOV = os.path.join(transplant_dir, "self_governance_v5")
+if os.path.isdir(transplant_dir) and transplant_dir not in sys.path:
+    sys.path.insert(0, transplant_dir)
 
 
 def test_package_imports_exist():

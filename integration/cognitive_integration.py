@@ -245,7 +245,7 @@ class CognitiveIntegrationSystem:
             try:
                 if os.environ.get('DIANA_CHECKPOINT_FAIL') == '1':
                     raise RuntimeError('simulated install failure')
-                _transplant = '/home/lee/.hermes-playground/diana_v5_transplant'
+                _transplant = transplant_dir()
                 if _transplant not in sys.path:
                     sys.path.insert(0, _transplant)
                 from rollback_engine_v5 import RollbackEngine as _RBE

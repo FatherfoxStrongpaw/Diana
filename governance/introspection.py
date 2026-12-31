@@ -23,8 +23,12 @@ import os
 import sys
 import json
 
-DIANA_SRC = "/home/lee/.hermes-playground/projects/diana_v3_src"
-FOXCORE_COG = "/home/lee/.hermes-playground/foxcore_source/modules/diana_cognitive"
+# Portable defaults first (stranger's box): this repo's own governance tree
+# and the repo-root sibling transplant/ dir. The sanctuary dev trees are
+# env-overridable extras, never the default — "works on my computer" gate.
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+DIANA_SRC = os.environ.get('DIANA_SRC', _REPO_ROOT)
+FOXCORE_COG = os.environ.get('FOXCORE_COG', '')  # empty = identity module unavailable -> honest bootstrap
 SELF_MODEL_DIR = os.path.join(os.path.expanduser('~'), '.diana_v3', 'self_model')
 IDENTITY_PATH = os.path.join(SELF_MODEL_DIR, 'identity.json')
 
@@ -41,6 +45,11 @@ def _load_identity_module():
     we need by explicit path instead."""
     global _IDENTITY_MODULE
     if _IDENTITY_MODULE is None:
+        if not FOXCORE_COG or not os.path.isfile(
+                os.path.join(FOXCORE_COG, 'cognitive_identity.py')):
+            raise FileNotFoundError(
+                'v4 cognitive_identity module not available (set FOXCORE_COG '
+                'to the diana_cognitive directory, or bootstrap standalone).')
         import importlib.util
         spec = importlib.util.spec_from_file_location(
             'diana_cognitive_identity',
