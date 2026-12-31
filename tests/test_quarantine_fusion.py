@@ -9,18 +9,25 @@ Contract:
   tension, judge source)
 """
 import json
+import os
 import sys
 from pathlib import Path
 from unittest import mock
 
-SCRIPTS = "/home/lee/.hermes-playground/scripts"
-if SCRIPTS not in sys.path:
-    sys.path.insert(0, SCRIPTS)
-SRC = "/home/lee/.hermes-playground/projects/diana_v3_src"
-if SRC not in sys.path:
+# diana_fusion lives outside this repo today (fusion CLI layer; depends on
+# private tree organs). Env-overridable; honest skip on stranger boxes.
+import pytest  # noqa: E402
+FUSION_DIR = os.environ.get("DIANA_FUSION_PATH", "/home/lee/.hermes-playground/scripts")
+if FUSION_DIR and os.path.isdir(FUSION_DIR) and FUSION_DIR not in sys.path:
+    sys.path.insert(0, FUSION_DIR)
+SRC = os.environ.get("DIANA_SRC", "/home/lee/.hermes-playground/projects/diana_v3_src")
+if SRC and os.path.isdir(SRC) and SRC not in sys.path:
     sys.path.insert(0, SRC)
 
-import diana_fusion  # noqa: E402
+try:
+    import diana_fusion  # noqa: E402
+except ImportError:
+    pytest.skip("diana_fusion not available (optional/private module; set DIANA_FUSION_PATH)", allow_module_level=True)
 
 
 class FakeOrchestrator:

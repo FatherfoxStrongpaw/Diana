@@ -25,6 +25,7 @@ autopsy() {
   echo "== AUTOPSY =="
   [ -n "${PY:-}" ] && echo "python: $($PY --version 2>&1)"
   [ -n "${PYOUT:-}" ] && [ -f "$PYOUT" ] && { echo "-- pytest tail --"; tail -30 "$PYOUT"; }
+  [ -n "${WORK:-}" ] && [ -f "$WORK/adapter.out" ] && { echo "-- adapter tail --"; tail -15 "$WORK/adapter.out"; }
   [ -n "${PIP:-}" ] && { echo "-- pip list (top) --"; "$PIP" list 2>/dev/null | head -15; }
   return 0
 }
@@ -55,7 +56,7 @@ check "suite: all passed, no failures" $?
 echo "Estimate pi by simulation" | timeout 180 "$PY" diana_cli.py >/dev/null 2>&1
 check "CLI: one-shot boots and answers" $?
 
-"$PY" - <<'EOF' >/dev/null 2>&1
+"$PY" - <<'EOF' > "$WORK/adapter.out" 2>&1
 import sys
 sys.path.insert(0, 'foxcore/adapters')
 sys.path.insert(0, 'cognitive_architecture')

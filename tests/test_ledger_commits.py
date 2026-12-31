@@ -13,6 +13,7 @@ Contract:
   links, rec_hash recomputation).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,11 +25,16 @@ from memory.ledger_commits import (  # noqa: E402
     verify_chain,
 )
 
-SCRIPTS = "/home/lee/.hermes-playground/scripts"
-if SCRIPTS not in sys.path:
-    sys.path.insert(0, SCRIPTS)
-
-import diana_fusion  # noqa: E402
+# diana_fusion lives outside this repo today (fusion CLI layer; depends on
+# private tree organs). Env-overridable; honest skip on stranger boxes.
+import pytest  # noqa: E402
+FUSION_DIR = os.environ.get("DIANA_FUSION_PATH", "/home/lee/.hermes-playground/scripts")
+if FUSION_DIR and os.path.isdir(FUSION_DIR) and FUSION_DIR not in sys.path:
+    sys.path.insert(0, FUSION_DIR)
+try:
+    import diana_fusion  # noqa: E402
+except ImportError:
+    pytest.skip("diana_fusion not available (optional/private module; set DIANA_FUSION_PATH)", allow_module_level=True)
 from memory.quarantine import QuarantineStore  # noqa: E402
 
 
