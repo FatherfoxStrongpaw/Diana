@@ -50,7 +50,9 @@ check "suite: pytest exits clean" $?
 grep -qE '[0-9]+ passed' "$PYOUT" && ! grep -q ' failed' "$PYOUT"
 check "suite: all passed, no failures" $?
 
-echo "Estimate pi by simulation" | timeout 60 "$PY" diana_cli.py >/dev/null 2>&1
+# 180s: CI free runners are 2-core; torch+pyro cold boot can exceed 60s there
+# (prime suspect for the three undiagnosable red runs of 12-31).
+echo "Estimate pi by simulation" | timeout 180 "$PY" diana_cli.py >/dev/null 2>&1
 check "CLI: one-shot boots and answers" $?
 
 "$PY" - <<'EOF' >/dev/null 2>&1
