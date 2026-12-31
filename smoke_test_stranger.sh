@@ -33,9 +33,10 @@ if [ "${DIANA_CUDA:-0}" != "1" ]; then
 fi
 "$PIP" install -q -e . >/dev/null 2>&1; check "install: pip install -e . (numpy/xlstm/pyro-ppl)" $?
 
-"$PY" -m pytest tests/ -q > /tmp/opencode/smoke_pytest.out 2>&1
+PYOUT="$WORK/pytest.out"   # self-contained: never write outside the clone
+"$PY" -m pytest tests/ -q > "$PYOUT" 2>&1
 check "suite: pytest exits clean" $?
-grep -qE '[0-9]+ passed' /tmp/opencode/smoke_pytest.out && ! grep -q 'failed' /tmp/opencode/smoke_pytest.out
+grep -qE '[0-9]+ passed' "$PYOUT" && ! grep -q ' failed' "$PYOUT"
 check "suite: all passed, no failures" $?
 
 echo "Estimate pi by simulation" | timeout 60 "$PY" diana_cli.py >/dev/null 2>&1
